@@ -1,0 +1,2908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoCredit - Wallet Integrations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page 2 specific styles */
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--surface-light);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-brand-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-brand span {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-email {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+        }
+
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .wallet-card {
+            background: var(--surface);
+            border: 2px solid var(--surface-light);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .wallet-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .wallet-card.connected {
+            border-color: var(--success);
+        }
+
+        .wallet-card.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .wallet-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .wallet-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wallet-logo.gemini {
+            background: linear-gradient(135deg, #00DCFA 0%, #00A3B8 100%);
+        }
+
+        .wallet-logo.coinbase {
+            background: #0052FF;
+        }
+
+        .wallet-logo.binance {
+            background: #F0B90B;
+        }
+
+        .wallet-logo.metamask {
+            background: linear-gradient(135deg, #E2761B 0%, #CD6116 100%);
+        }
+
+        .wallet-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .wallet-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .wallet-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.connected {
+            background: var(--success);
+        }
+
+        .status-dot.disconnected {
+            background: var(--text-secondary);
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .wallet-actions .btn {
+            flex: 1;
+        }
+
+        .connected-accounts {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .connected-accounts h2 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .account-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: 0.75rem;
+            border: 1px solid var(--surface-light);
+        }
+
+        .account-info-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .account-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gemini-blue);
+        }
+
+        .account-meta h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .account-meta p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .raw-json-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .raw-json-section h2 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .json-display {
+            background: #0d1117;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .json-display pre {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.8rem;
+            color: #e6edf3;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .json-key {
+            color: #7ee787;
+        }
+
+        .json-string {
+            color: #a5d6ff;
+        }
+
+        .json-number {
+            color: #79c0ff;
+        }
+
+        .json-boolean {
+            color: #ff7b72;
+        }
+
+        .json-null {
+            color: #ffa657;
+        }
+
+        .console-log {
+            background: #1e1e1e;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .console-entry {
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .console-entry.info {
+            color: #58a6ff;
+        }
+
+        .console-entry.success {
+            color: #7ee787;
+        }
+
+        .console-entry.error {
+            color: #ff7b72;
+        }
+
+        .coming-soon-badge {
+            background: var(--warning);
+            color: #000;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .oauth-badge {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .api-badge {
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        /* OAuth Connected Accounts Section */
+        .oauth-accounts-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 2px solid var(--success);
+        }
+
+        .oauth-accounts-section h2 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--success);
+        }
+
+        .method-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .method-tab {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--surface-light);
+            border-radius: 0.5rem;
+            background: var(--background);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .method-tab:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .method-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Step Navigation */
+        .nav-step {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-step.completed {
+            color: var(--success);
+        }
+
+        .nav-step.completed::before {
+            content: '✓';
+            font-weight: bold;
+        }
+
+        .nav-step.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* OAuth Data Viewer */
+        .oauth-data-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .oauth-data-section h2 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .data-tabs {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--surface-light);
+            padding-bottom: 0;
+        }
+
+        .data-tab {
+            padding: 0.75rem 1.25rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .data-tab:hover {
+            color: var(--text);
+            background: var(--surface-light);
+        }
+
+        .data-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .data-content {
+            display: none;
+        }
+
+        .data-content.active {
+            display: block;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--surface-light);
+        }
+
+        .data-table th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--surface-light);
+        }
+
+        .balance-positive {
+            color: var(--success);
+        }
+
+        .balance-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .balance-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .balance-symbol {
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .balance-amount {
+            color: var(--text-secondary);
+        }
+
+        .balance-usd {
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--surface-light);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Continue Button */
+        .continue-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a5a8a 100%);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .continue-section h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .continue-section p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .continue-section .btn {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="theme-page theme-dashboard theme-integrations">
+    <div class="page-container">
+        <!-- Navigation Header -->
+        <header class="nav-header">
+            <div class="nav-brand">
+                <div class="nav-brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span>CRYPTOCREDIT</span>
+            </div>
+
+            <nav class="nav-menu">
+                <span class="nav-step completed">1. Login</span>
+                <span class="nav-step active">2. Connect Wallet</span>
+                <span class="nav-step">3. Portfolio</span>
+            </nav>
+
+            <div class="nav-user">
+                <span class="user-email" id="user-email">Loading...</span>
+                <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header dashboard-hero">
+                <div class="dashboard-hero-copy">
+                    <span class="glance-label">Connection Hub</span>
+                    <h1>Build Your Portfolio Data Stack</h1>
+                    <p>Connect your exchanges and wallets in one intentional flow so the portfolio tracker feels complete, reliable, and easy to read.</p>
+                    <div class="hero-chip-row">
+                        <span class="hero-chip">OAuth 2.0</span>
+                        <span class="hero-chip">API Keys</span>
+                        <span class="hero-chip">Web3 Wallets</span>
+                        <span class="hero-chip">Raw JSON</span>
+                    </div>
+                </div>
+                <div class="dashboard-hero-card">
+                    <h3>Best connection order</h3>
+                    <ul class="hero-signal-list">
+                        <li><span>1</span>Start with Gemini OAuth for the smoothest setup</li>
+                        <li><span>2</span>Add API key providers for broader exchange coverage</li>
+                        <li><span>3</span>Connect MetaMask to complete your Web3 view</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="page-glance">
+                <div class="glance-card">
+                    <span class="glance-label">Recommended</span>
+                    <strong>Start with Gemini OAuth</strong>
+                    <p>It is the fastest setup path, keeps reconnects simpler, and uses scoped permissions.</p>
+                </div>
+                <div class="glance-card">
+                    <span class="glance-label">Coverage</span>
+                    <strong>Exchanges plus browser wallets</strong>
+                    <p>Blend centralized exchange APIs with MetaMask to get a fuller picture of your holdings.</p>
+                </div>
+                <div class="glance-card">
+                    <span class="glance-label">Best Practice</span>
+                    <strong>Use read-only access</strong>
+                    <p>Connect with visibility-focused credentials so the app can sync balances without exposing funds.</p>
+                </div>
+            </div>
+
+            <div class="hub-stat-grid">
+                <div class="hub-stat-card">
+                    <span class="hub-stat-label">Connection paths</span>
+                    <strong>4</strong>
+                    <p>OAuth, API key, browser wallet, and preview-ready demo routes.</p>
+                </div>
+                <div class="hub-stat-card">
+                    <span class="hub-stat-label">Primary outcome</span>
+                    <strong>1 unified tracker</strong>
+                    <p>Every connector feeds the same holdings, transaction, and JSON workflow.</p>
+                </div>
+                <div class="hub-stat-card">
+                    <span class="hub-stat-label">Fastest setup</span>
+                    <strong>Gemini OAuth</strong>
+                    <p>Scoped access and smoother reconnects make it the cleanest first step.</p>
+                </div>
+                <div class="hub-stat-card">
+                    <span class="hub-stat-label">Trust posture</span>
+                    <strong>Read-only first</strong>
+                    <p>Use visibility-focused scopes and keep trading or fund movement disabled whenever possible.</p>
+                </div>
+            </div>
+
+            <div class="hub-layout">
+                <div class="hub-main">
+                    <div class="hub-section-intro">
+                        <div>
+                            <span class="glance-label">Connection Methods</span>
+                            <h3>Pick a provider and feed the same portfolio control surface</h3>
+                        </div>
+                        <p>Each provider card below now highlights what it unlocks, how it connects, and the cleanest next action once the link is live.</p>
+                    </div>
+
+                    <!-- Available Wallets Grid -->
+                    <div class="wallet-grid" id="wallet-grid">
+                <!-- Gemini OAuth -->
+                <div class="wallet-card wallet-card-provider wallet-card-gemini" id="gemini-oauth-card">
+                    <div class="wallet-header">
+                        <div class="wallet-logo gemini">
+                            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                                <path d="M24 8L16 16H32L24 8Z" fill="white"/>
+                                <path d="M24 40L32 32H16L24 40Z" fill="white"/>
+                                <rect x="20" y="16" width="8" height="16" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="wallet-info">
+                            <h3>Gemini <span class="oauth-badge">OAuth</span></h3>
+                            <p>Connect via OAuth 2.0 (Recommended)</p>
+                        </div>
+                    </div>
+                    <div class="wallet-status" id="gemini-oauth-status">
+                        <span class="status-dot disconnected"></span>
+                        <span>Not connected</span>
+                    </div>
+                    <div class="wallet-feature-row">
+                        <span class="wallet-feature">Scoped read access</span>
+                        <span class="wallet-feature">Balances</span>
+                        <span class="wallet-feature">Trades</span>
+                        <span class="wallet-feature">Orders</span>
+                    </div>
+                    <p class="wallet-footnote">Best when you want the cleanest Gemini connection flow with broad read coverage and faster reconnects.</p>
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary" onclick="connectGeminiOAuth()" id="gemini-oauth-connect-btn">Connect with Gemini</button>
+                        <button class="btn btn-outline" onclick="fetchOAuthData()" id="gemini-oauth-fetch-btn" style="display: none;">Fetch Data</button>
+                    </div>
+                </div>
+
+                <!-- Gemini API Key -->
+                <div class="wallet-card wallet-card-provider wallet-card-gemini" id="gemini-card">
+                    <div class="wallet-header">
+                        <div class="wallet-logo gemini" style="background: linear-gradient(135deg, #00A3B8 0%, #007A8A 100%);">
+                            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                                <path d="M24 8L16 16H32L24 8Z" fill="white"/>
+                                <path d="M24 40L32 32H16L24 40Z" fill="white"/>
+                                <rect x="20" y="16" width="8" height="16" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="wallet-info">
+                            <h3>Gemini <span class="api-badge">API Key</span></h3>
+                            <p>Connect via API Key & Secret</p>
+                        </div>
+                    </div>
+                    <div class="wallet-status" id="gemini-status">
+                        <span class="status-dot disconnected"></span>
+                        <span>Not connected</span>
+                    </div>
+                    <div class="wallet-feature-row">
+                        <span class="wallet-feature">Balances</span>
+                        <span class="wallet-feature">Transfers</span>
+                        <span class="wallet-feature">Orders</span>
+                        <span class="wallet-feature">Sync-ready</span>
+                    </div>
+                    <p class="wallet-footnote">Useful when you want direct exchange data through read-only keys while keeping the same dashboard structure.</p>
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary" onclick="connectGemini()" id="gemini-connect-btn">Enter API Keys</button>
+                        <button class="btn btn-outline" onclick="fetchGeminiData()" id="gemini-fetch-btn" style="display: none;">Fetch Data</button>
+                    </div>
+                </div>
+
+                <!-- Coinbase API Key -->
+                <div class="wallet-card wallet-card-provider wallet-card-coinbase" id="coinbase-card">
+                    <div class="wallet-header">
+                        <div class="wallet-logo coinbase">
+                            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="12" stroke="white" stroke-width="3"/>
+                                <rect x="20" y="20" width="8" height="8" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="wallet-info">
+                            <h3>Coinbase <span class="api-badge">API Key</span></h3>
+                            <p>Connect via API Key & Secret</p>
+                        </div>
+                    </div>
+                    <div class="wallet-status" id="coinbase-status">
+                        <span class="status-dot disconnected"></span>
+                        <span>Not connected</span>
+                    </div>
+                    <div class="wallet-feature-row">
+                        <span class="wallet-feature">Accounts</span>
+                        <span class="wallet-feature">Transactions</span>
+                        <span class="wallet-feature">Trades</span>
+                        <span class="wallet-feature">Orders</span>
+                    </div>
+                    <p class="wallet-footnote">Bring Coinbase balances and activity into the same view so exchange coverage feels consistent instead of fragmented.</p>
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary" onclick="connectCoinbase()" id="coinbase-connect-btn">Enter API Keys</button>
+                        <button class="btn btn-outline" onclick="fetchCoinbaseData()" id="coinbase-fetch-btn" style="display: none;">Fetch Data</button>
+                    </div>
+                </div>
+
+                <!-- Binance (Coming Soon) -->
+                <div class="wallet-card disabled wallet-card-provider wallet-card-binance">
+                    <div class="wallet-header">
+                        <div class="wallet-logo binance">
+                            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                                <path d="M24 14L18 20L21 23L24 20L27 23L30 20L24 14Z" fill="white"/>
+                                <path d="M14 24L17 21L20 24L17 27L14 24Z" fill="white"/>
+                                <path d="M34 24L31 21L28 24L31 27L34 24Z" fill="white"/>
+                                <path d="M24 34L30 28L27 25L24 28L21 25L18 28L24 34Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="wallet-info">
+                            <h3>Binance <span class="coming-soon-badge">Coming Soon</span></h3>
+                            <p>API Key Integration</p>
+                        </div>
+                    </div>
+                    <div class="wallet-status">
+                        <span class="status-dot disconnected"></span>
+                        <span>Not available</span>
+                    </div>
+                    <div class="wallet-feature-row">
+                        <span class="wallet-feature">Coming soon</span>
+                        <span class="wallet-feature">Exchange API</span>
+                    </div>
+                    <p class="wallet-footnote">The visual system is already prepared for more providers, so new integrations can slot into the same experience cleanly.</p>
+                    <div class="wallet-actions">
+                        <button class="btn btn-outline" disabled>Connect</button>
+                    </div>
+                </div>
+
+                <!-- MetaMask -->
+                <div class="wallet-card wallet-card-provider wallet-card-metamask" id="metamask-card">
+                    <div class="wallet-header">
+                        <div class="wallet-logo metamask">
+                            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                                <path d="M40 12L24 4L8 12V36L24 44L40 36V12Z" stroke="white" stroke-width="2" fill="none"/>
+                                <path d="M24 18V30" stroke="white" stroke-width="2"/>
+                                <path d="M18 24H30" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="wallet-info">
+                            <h3>MetaMask <span class="api-badge">Web3</span></h3>
+                            <p>Connect via Browser Wallet</p>
+                        </div>
+                    </div>
+                    <div class="wallet-status" id="metamask-status">
+                        <span class="status-dot disconnected"></span>
+                        <span>Not connected</span>
+                    </div>
+                    <div class="wallet-feature-row">
+                        <span class="wallet-feature">Multi-chain</span>
+                        <span class="wallet-feature">On-chain balances</span>
+                        <span class="wallet-feature">Transactions</span>
+                        <span class="wallet-feature">Portfolio sync</span>
+                    </div>
+                    <p class="wallet-footnote">Complete the dashboard with self-custody coverage so the tracker includes exchange and wallet activity together.</p>
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary" onclick="connectMetaMask()" id="metamask-connect-btn">Connect MetaMask</button>
+                        <button class="btn btn-outline" onclick="fetchMetaMaskData()" id="metamask-fetch-btn" style="display: none;">Fetch Data</button>
+                        <button class="btn btn-outline" onclick="disconnectMetaMask()" id="metamask-disconnect-btn" style="display: none;">Disconnect</button>
+                    </div>
+                </div>
+                    </div>
+
+                    <!-- OAuth Connected Accounts -->
+                    <div class="oauth-accounts-section" id="oauth-accounts-section" style="display: none;">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    OAuth Connected Accounts
+                </h2>
+                <div class="account-list" id="oauth-account-list">
+                    <!-- Populated dynamically -->
+                </div>
+                    </div>
+
+                    <!-- OAuth Account Data Viewer -->
+                    <div class="oauth-data-section" id="oauth-data-section" style="display: none;">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/>
+                    </svg>
+                    Gemini OAuth Account Data
+                    <button class="btn btn-outline btn-sm" onclick="fetchAllOAuthData()" id="refresh-oauth-data-btn" style="margin-left: auto;">
+                        Refresh Data
+                    </button>
+                </h2>
+
+                <div class="data-tabs">
+                    <button class="data-tab active" data-oauth-tab="account-info" onclick="showDataTab('account-info', this)">Account Info</button>
+                    <button class="data-tab" data-oauth-tab="balances" onclick="showDataTab('balances', this)">Balances</button>
+                    <button class="data-tab" data-oauth-tab="trades" onclick="showDataTab('trades', this)">Trade History</button>
+                    <button class="data-tab" data-oauth-tab="transfers" onclick="showDataTab('transfers', this)">Transfers</button>
+                    <button class="data-tab" data-oauth-tab="orders" onclick="showDataTab('orders', this)">Active Orders</button>
+                    <button class="data-tab" data-oauth-tab="payments" onclick="showDataTab('payments', this)">Payment Methods</button>
+                </div>
+
+                <!-- Scope Legend -->
+                <div style="margin-bottom: 1rem; padding: 0.5rem 1rem; background: var(--surface-light); border-radius: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">
+                    OAuth Scopes: <code>account:read</code> | <code>balances:read</code> | <code>history:read</code> | <code>orders:read</code> | <code>payments:read</code>
+                    &mdash; <span style="color: var(--success); font-weight: 600;">Data Source: OAuth 2.0</span>
+                </div>
+
+                <!-- Account Info Tab -->
+                <div class="data-content active" id="account-info-content">
+                    <div id="account-info-list">
+                        <div class="empty-state">Connect via OAuth to view account info (scope: account:read)</div>
+                    </div>
+                </div>
+
+                <!-- Balances Tab -->
+                <div class="data-content" id="balances-content">
+                    <div id="balances-list">
+                        <div class="empty-state">Connect via OAuth to view balances (scope: balances:read)</div>
+                    </div>
+                </div>
+
+                <!-- Trades Tab -->
+                <div class="data-content" id="trades-content">
+                    <div id="trades-list">
+                        <div class="empty-state">Connect via OAuth to view trade history (scope: history:read)</div>
+                    </div>
+                </div>
+
+                <!-- Transfers Tab -->
+                <div class="data-content" id="transfers-content">
+                    <div id="transfers-list">
+                        <div class="empty-state">Connect via OAuth to view transfers (scope: history:read)</div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="data-content" id="orders-content">
+                    <div id="orders-list">
+                        <div class="empty-state">Connect via OAuth to view active orders (scope: orders:read)</div>
+                    </div>
+                </div>
+
+                <!-- Payments Tab -->
+                <div class="data-content" id="payments-content">
+                    <div id="payments-list">
+                        <div class="empty-state">Connect via OAuth to view payment methods (scope: payments:read)</div>
+                    </div>
+                </div>
+                    </div>
+
+                    <!-- API Key Connected Accounts -->
+                    <div class="connected-accounts" id="connected-accounts-section" style="display: none;">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                    </svg>
+                    API Key Connected Accounts
+                </h2>
+                <div class="account-list" id="account-list">
+                    <!-- Populated dynamically -->
+                </div>
+                    </div>
+
+                    <!-- MetaMask Connected Wallets & Data -->
+                    <div class="oauth-accounts-section" id="metamask-section" style="display: none;">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/>
+                    </svg>
+                    MetaMask Wallet Data
+                    <button class="btn btn-outline btn-sm" onclick="fetchMetaMaskData()" style="margin-left: auto;">
+                        Refresh Data
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="syncMetaMask()" style="margin-left: 0.5rem;">
+                        Sync to Portfolio
+                    </button>
+                </h2>
+
+                <div id="metamask-wallet-info" style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: var(--surface-light); border-radius: 0.5rem; font-size: 0.85rem;">
+                    <!-- Populated dynamically with wallet address and chain badges -->
+                </div>
+
+                <div class="data-tabs">
+                    <button class="data-tab active" data-mm-tab="mm-balances" onclick="showMetaMaskTab('mm-balances', this)">Balances</button>
+                    <button class="data-tab" data-mm-tab="mm-transactions" onclick="showMetaMaskTab('mm-transactions', this)">Transactions</button>
+                    <button class="data-tab" data-mm-tab="mm-chains" onclick="showMetaMaskTab('mm-chains', this)">Chains</button>
+                </div>
+
+                <!-- MetaMask Balances Tab -->
+                <div class="data-content active" id="mm-balances-content">
+                    <div id="mm-balances-list">
+                        <div class="empty-state">Connect MetaMask to view balances</div>
+                    </div>
+                </div>
+
+                <!-- MetaMask Transactions Tab -->
+                <div class="data-content" id="mm-transactions-content">
+                    <div id="mm-transactions-list">
+                        <div class="empty-state">Connect MetaMask to view transactions</div>
+                    </div>
+                </div>
+
+                <!-- MetaMask Chains Tab -->
+                <div class="data-content" id="mm-chains-content">
+                    <div id="mm-chains-list">
+                        <div class="empty-state">Connect MetaMask to view supported chains</div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+
+                <aside class="hub-sidebar">
+                    <div class="sidebar-card">
+                        <span class="glance-label">Security</span>
+                        <h3>Connection rules that keep the tracker trustworthy</h3>
+                        <ul class="sidebar-list">
+                            <li>Prefer read-only scopes and permissions whenever the provider allows it.</li>
+                            <li>Connect your main exchange first so the portfolio dashboard fills out faster.</li>
+                            <li>Use the raw response panel below when you want to verify exactly what came back.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <span class="glance-label">Coverage</span>
+                        <h3>What this template is built to handle</h3>
+                        <div class="provider-pill-row">
+                            <span class="provider-pill provider-pill-gemini">Gemini</span>
+                            <span class="provider-pill provider-pill-coinbase">Coinbase</span>
+                            <span class="provider-pill provider-pill-metamask">MetaMask</span>
+                            <span class="provider-pill provider-pill-binance">Binance soon</span>
+                        </div>
+                        <p>Each provider can feed balances, transaction history, or wallet context into one clearer portfolio flow.</p>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <span class="glance-label">Next Step</span>
+                        <h3>After you connect</h3>
+                        <ul class="sidebar-list">
+                            <li>Fetch data from the provider card you just connected.</li>
+                            <li>Inspect balances, orders, and transfers in the data tabs.</li>
+                            <li>Continue to the portfolio page for the final unified tracker view.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- OAuth Callback Configuration Info -->
+            <div class="raw-json-section" id="tunnel-config-section">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22V8"/>
+                        <path d="M5 12H2a10 10 0 0020 0h-3"/>
+                        <circle cx="12" cy="5" r="3"/>
+                    </svg>
+                    <span>OAuth Callback Configuration</span>
+                </h2>
+                <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                    Gemini OAuth requires a stable HTTPS callback URL. Use Cloudflare Tunnel for local development.
+                </p>
+                <div id="tunnel-callback-url" style="padding: 1rem; background: var(--surface-light); border-radius: 0.5rem; font-size: 0.875rem;">
+                    <strong>Current Callback URL:</strong><br>
+                    <code id="current-callback-url" style="color: var(--primary); word-break: break-all;">Loading...</code>
+                    <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--surface);">
+                        <strong>Setup Instructions:</strong>
+                        <ol style="margin: 0.5rem 0 0 1.25rem; padding: 0; color: var(--text-secondary);">
+                            <li>Run: <code style="background: var(--surface); padding: 0.1rem 0.3rem; border-radius: 3px;">./scripts/setup-cloudflare-tunnel.sh</code></li>
+                            <li>Register the callback URL in <a href="https://exchange.gemini.com/settings/api" target="_blank" style="color: var(--primary);">Gemini OAuth settings</a></li>
+                            <li>Start tunnel: <code style="background: var(--surface); padding: 0.1rem 0.3rem; border-radius: 3px;">cloudflared tunnel --config ~/.cloudflared/config-cc.yml run</code></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Raw JSON Section -->
+            <div class="raw-json-section">
+                <h2>
+                    <span>Raw API Response</span>
+                    <button class="btn btn-outline btn-sm" onclick="clearJsonDisplay()">Clear</button>
+                </h2>
+                <div class="json-display" id="json-display">
+                    <pre id="json-content">// Connect a wallet and fetch data to see raw JSON response</pre>
+                </div>
+                <div class="console-log" id="console-log">
+                    <div class="console-entry info">[INFO] Ready to fetch wallet data...</div>
+                </div>
+            </div>
+
+            <!-- Continue to Portfolio Section -->
+            <div class="continue-section" id="continue-section">
+                <h2>Ready to View Your Portfolio?</h2>
+                <p id="continue-message">Connect a wallet above, then continue to see your holdings and transactions.</p>
+                <button class="btn btn-lg" style="background: white; color: var(--primary);" onclick="continueToPortfolio()" id="continue-btn">
+                    Continue to Portfolio →
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Gemini API Key Modal -->
+    <div class="modal" id="gemini-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connect Gemini</h2>
+                <button class="close-btn" onclick="hideGeminiModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="api-key-info">
+                    <p><strong>How to get your Gemini API keys:</strong></p>
+                    <ol>
+                        <li>Go to <a href="https://exchange.gemini.com/settings/api" target="_blank">Gemini API Settings</a></li>
+                        <li>Click "Create a New API Key"</li>
+                        <li>Select "Primary" scope with these permissions:
+                            <ul>
+                                <li>Fund Management (read-only)</li>
+                                <li>Trading (read-only)</li>
+                            </ul>
+                        </li>
+                        <li>Copy your API Key and Secret</li>
+                    </ol>
+                </div>
+                <form id="gemini-form" onsubmit="handleGeminiConnect(event)">
+                    <div class="form-group">
+                        <label for="api-key">API Key</label>
+                        <input type="text" id="api-key" placeholder="account-XXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="api-secret">API Secret</label>
+                        <input type="password" id="api-secret" placeholder="Your API secret" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="key-label">Label (optional)</label>
+                        <input type="text" id="key-label" placeholder="e.g., My Trading Account">
+                    </div>
+                    <div id="gemini-error" class="error-message"></div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="hideGeminiModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="gemini-submit-btn">Connect</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coinbase API Key Modal -->
+    <div class="modal" id="coinbase-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connect Coinbase</h2>
+                <button class="close-btn" onclick="hideCoinbaseModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="api-key-info">
+                    <p><strong>How to get your Coinbase API keys:</strong></p>
+                    <ol>
+                        <li>Go to <a href="https://www.coinbase.com/settings/api" target="_blank">Coinbase API Settings</a></li>
+                        <li>Click "New API Key"</li>
+                        <li>Select these permissions:
+                            <ul>
+                                <li>wallet:accounts:read</li>
+                                <li>wallet:transactions:read</li>
+                                <li>wallet:trades:read</li>
+                            </ul>
+                        </li>
+                        <li>Copy your API Key and Secret</li>
+                    </ol>
+                    <p style="margin-top: 0.5rem; color: var(--warning);"><strong>Note:</strong> For Coinbase Exchange (Pro), use keys from <a href="https://www.coinbase.com/settings/api" target="_blank">exchange settings</a>.</p>
+                </div>
+                <form id="coinbase-form" onsubmit="handleCoinbaseConnect(event)">
+                    <div class="form-group">
+                        <label for="coinbase-api-key">API Key</label>
+                        <input type="text" id="coinbase-api-key" placeholder="Your API key" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coinbase-api-secret">API Secret</label>
+                        <input type="password" id="coinbase-api-secret" placeholder="Your API secret" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coinbase-key-label">Label (optional)</label>
+                        <input type="text" id="coinbase-key-label" placeholder="e.g., My Coinbase Account">
+                    </div>
+                    <div id="coinbase-error" class="error-message"></div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="hideCoinbaseModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="coinbase-submit-btn">Connect</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Configuration
+        const AUTH_SERVICE_URL = 'http://localhost:8001';
+        const GEMINI_API_SERVICE_URL = 'http://localhost:8004';
+        const COINBASE_API_SERVICE_URL = 'http://localhost:8005';
+        const INTEGRATION_SERVICE_URL = 'http://localhost:8002';
+        const METAMASK_SERVICE_URL = 'http://localhost:8006';
+        const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+
+        let accessToken = localStorage.getItem('accessToken');
+        let refreshToken = localStorage.getItem('refreshToken');
+        let currentMetaMaskWalletId = null;
+
+        // Check auth on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (isPreviewMode) {
+                loadIntegrationsPreview();
+                return;
+            }
+            if (!accessToken) {
+                window.location.href = 'login.html';
+                return;
+            }
+            loadUserInfo();
+            loadConnectedAccounts();
+            loadCoinbaseStatus();
+            loadOAuthAccounts();
+            loadTunnelConfig();
+            loadMetaMaskWallets();
+
+            // Check for OAuth callback
+            checkOAuthCallback();
+        });
+
+        // Check if returning from OAuth callback
+        function checkOAuthCallback() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const oauthSuccess = urlParams.get('oauth_success');
+            const oauthError = urlParams.get('oauth_error');
+
+            if (oauthSuccess === 'true') {
+                showToast('Gemini OAuth connected successfully!', 'success');
+                logToConsole('OAuth connection successful!', 'success');
+                loadOAuthAccounts();
+                // Clear URL params
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } else if (oauthError) {
+                showToast(`OAuth error: ${oauthError}`, 'error');
+                logToConsole(`OAuth error: ${oauthError}`, 'error');
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        // Auth fetch wrapper
+        async function authFetch(url, options = {}) {
+            options.headers = {
+                ...options.headers,
+                'Authorization': `Bearer ${accessToken}`
+            };
+
+            let response = await fetch(url, options);
+
+            if (response.status === 401) {
+                const refreshed = await refreshAccessToken();
+                if (refreshed) {
+                    options.headers['Authorization'] = `Bearer ${accessToken}`;
+                    response = await fetch(url, options);
+                } else {
+                    handleLogout();
+                    throw new Error('Session expired');
+                }
+            }
+
+            return response;
+        }
+
+        async function refreshAccessToken() {
+            try {
+                const response = await fetch(`${AUTH_SERVICE_URL}/v1/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ refresh_token: refreshToken })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    accessToken = data.access_token;
+                    localStorage.setItem('accessToken', accessToken);
+                    if (data.refresh_token) {
+                        refreshToken = data.refresh_token;
+                        localStorage.setItem('refreshToken', refreshToken);
+                    }
+                    return true;
+                }
+            } catch (error) {
+                console.error('Token refresh failed:', error);
+            }
+            return false;
+        }
+
+        function loadUserInfo() {
+            const email = localStorage.getItem('userEmail');
+            document.getElementById('user-email').textContent = email || 'User';
+        }
+
+        function loadIntegrationsPreview() {
+            const previewTimestamp = '2026-05-29T18:42:00-07:00';
+            const previewOAuthAccount = {
+                id: 'oauth-preview-gemini',
+                provider: 'gemini',
+                status: 'connected',
+                last_synced_at: previewTimestamp
+            };
+            const previewApiAccounts = [
+                {
+                    id: 'api-preview-gemini',
+                    label: 'Gemini Trading Desk',
+                    status: 'active',
+                    last_synced_at: previewTimestamp
+                }
+            ];
+            const previewOAuthData = {
+                account_info: {
+                    account_name: 'Primary Gemini Vault',
+                    account_type: 'individual',
+                    tier: 'Active Trader',
+                    region: 'US',
+                    profile_status: 'verified'
+                },
+                balances: [
+                    { currency: 'BTC', amount: '1.8421', available: '1.7921', amountNotional: '123421.33' },
+                    { currency: 'USDC', amount: '6375', available: '6375', amountNotional: '6375.00' },
+                    { currency: 'ETH', amount: '2.6', available: '2.6', amountNotional: '8118.50' }
+                ],
+                trades: [
+                    { timestamp: 1780102080, symbol: 'btcusd', type: 'Buy', amount: '0.18', price: '66820', fee_amount: '18.72', fee_currency: 'USD' },
+                    { timestamp: 1779985800, symbol: 'ethusd', type: 'Buy', amount: '1.2', price: '3121.50', fee_amount: '8.30', fee_currency: 'USD' },
+                    { timestamp: 1779917400, symbol: 'ethusd', type: 'Sell', amount: '0.85', price: '3274.80', fee_amount: '7.45', fee_currency: 'USD' }
+                ],
+                transfers: [
+                    { timestampms: 1779732600000, type: 'Deposit', currency: 'USDC', amount: '4500', status: 'Complete' },
+                    { timestampms: 1779649800000, type: 'Withdrawal', currency: 'ETH', amount: '0.5', status: 'Pending' }
+                ],
+                orders: [
+                    { order_id: 'GM-2048', symbol: 'ethusd', side: 'buy', type: 'limit', price: '3095', original_amount: '2', is_live: true }
+                ],
+                payment_methods: [
+                    { type: 'bank', bankName: 'Chase', last4: '4402', status: 'Active', verified: true },
+                    { type: 'wire', bankName: 'Mercury', last4: '1908', status: 'Pending', verified: false }
+                ]
+            };
+            const previewWallet = {
+                id: 'wallet-preview-1',
+                wallet_address: '0x8D4fA6C2dD32B39A4CEbaD3a95C1cD8718EF2d91',
+                chain_ids: [1, 137, 8453],
+                last_synced_at: previewTimestamp
+            };
+            const previewMetaMaskBalances = {
+                balances: [
+                    { chain: 'Ethereum', symbol: 'LINK', name: 'Chainlink', quantity: '195' },
+                    { chain: 'Polygon', symbol: 'MATIC', name: 'Polygon', quantity: '1240' },
+                    { chain: 'Base', symbol: 'ETH', name: 'Ether', quantity: '1.45' }
+                ],
+                total_chains: 3
+            };
+            const previewMetaMaskTransactions = {
+                transactions: [
+                    { chain: 'Ethereum', side: 'receive', value: '60', symbol: 'LINK', tx_hash: '0x6dfb9e32a7d1c4e5383a40a1ab4d55311a5603f62fabcde1234567890fedcba', timestamp: '2026-05-26T09:44:00-07:00' },
+                    { chain: 'Polygon', side: 'send', value: '250', symbol: 'MATIC', tx_hash: '0x4bd2819282ace0a91b3911aa2c5b084d991ef0cd1234567890abcdef111122', timestamp: '2026-05-24T18:31:00-07:00' }
+                ],
+                total: 2
+            };
+            const previewMetaMaskChains = {
+                chains: [
+                    { name: 'Ethereum', chain_id: 1, native_symbol: 'ETH' },
+                    { name: 'Polygon', chain_id: 137, native_symbol: 'MATIC' },
+                    { name: 'Base', chain_id: 8453, native_symbol: 'ETH' }
+                ]
+            };
+            const shortAddr = previewWallet.wallet_address.slice(0, 6) + '...' + previewWallet.wallet_address.slice(-4);
+            const chainBadges = previewWallet.chain_ids.map(id => {
+                const chainNames = { 1: 'ETH', 137: 'Polygon', 8453: 'Base' };
+                return `<span style="display:inline-block;padding:2px 8px;background:var(--primary);color:white;border-radius:4px;font-size:0.7rem;margin:2px;">${chainNames[id] || id}</span>`;
+            }).join(' ');
+
+            document.getElementById('user-email').textContent = 'demo@cryptocredit.app';
+            document.getElementById('current-callback-url').textContent = 'https://preview.cryptocredit.app/v1/integrations/callback/gemini';
+
+            currentOAuthAccountId = previewOAuthAccount.id;
+            currentMetaMaskWalletId = previewWallet.id;
+            oauthAccountData = previewOAuthData;
+
+            updateGeminiOAuthStatus(true, previewOAuthAccount);
+            updateGeminiStatus(true, previewApiAccounts[0]);
+            updateCoinbaseStatus(true, { label: 'Coinbase Prime Mirror' });
+            updateMetaMaskStatus(true, previewWallet);
+
+            renderOAuthAccounts([previewOAuthAccount]);
+            renderConnectedAccounts(previewApiAccounts);
+            document.getElementById('oauth-data-section').style.display = 'block';
+            document.getElementById('metamask-section').style.display = 'block';
+            updateContinueSection(true);
+
+            renderAccountInfo(previewOAuthData.account_info);
+            renderBalances(previewOAuthData.balances);
+            renderTrades(previewOAuthData.trades);
+            renderTransfers(previewOAuthData.transfers);
+            renderOrders(previewOAuthData.orders);
+            renderPaymentMethods(previewOAuthData.payment_methods);
+
+            document.getElementById('metamask-wallet-info').innerHTML = `
+                <div class="wallet-summary-shell">
+                    <div class="wallet-summary-main">
+                        <strong>Wallet</strong>
+                        <code>${shortAddr}</code>
+                        <span class="wallet-summary-meta">(${previewWallet.wallet_address})</span>
+                    </div>
+                    <div class="wallet-chain-badges">${chainBadges}</div>
+                </div>
+                <div class="wallet-summary-sub">Last synced: ${new Date(previewTimestamp).toLocaleString()} (Preview)</div>
+            `;
+
+            renderMetaMaskBalances(previewMetaMaskBalances);
+            renderMetaMaskTransactions(previewMetaMaskTransactions);
+            renderMetaMaskChains(previewMetaMaskChains);
+            displayJson({
+                oauth: previewOAuthData,
+                api_keys: previewApiAccounts,
+                coinbase: { label: 'Coinbase Prime Mirror', status: 'connected' },
+                metamask: {
+                    wallet: previewWallet,
+                    balances: previewMetaMaskBalances,
+                    transactions: previewMetaMaskTransactions,
+                    chains: previewMetaMaskChains
+                }
+            }, 'Preview Integration Snapshot');
+            logToConsole('Preview mode loaded with sample exchange, OAuth, and wallet connections.', 'success');
+        }
+
+        function handleLogout() {
+            // End chat session on backend before clearing tokens
+            if (typeof endChatSession === 'function') endChatSession();
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+
+        // ==========================================
+        // OAuth Callback Configuration
+        // ==========================================
+        async function loadTunnelConfig() {
+            try {
+                const response = await fetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/config/tunnel-url`);
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('current-callback-url').textContent = data.redirect_uri;
+                }
+            } catch (error) {
+                console.error('Failed to load tunnel config:', error);
+                document.getElementById('current-callback-url').textContent = 'Failed to load - is integration service running?';
+            }
+        }
+
+        // Console logging
+        function logToConsole(message, type = 'info') {
+            const consoleEl = document.getElementById('console-log');
+            const entry = document.createElement('div');
+            entry.className = `console-entry ${type}`;
+            entry.textContent = `[${type.toUpperCase()}] ${new Date().toLocaleTimeString()} - ${message}`;
+            consoleEl.appendChild(entry);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+
+            // Also log to browser console
+            console.log(`[${type.toUpperCase()}]`, message);
+        }
+
+        // JSON Display
+        function displayJson(data, title = 'Response') {
+            const jsonEl = document.getElementById('json-content');
+            const formatted = JSON.stringify(data, null, 2);
+
+            // Syntax highlight
+            const highlighted = formatted
+                .replace(/"([^"]+)":/g, '<span class="json-key">"$1"</span>:')
+                .replace(/: "([^"]+)"/g, ': <span class="json-string">"$1"</span>')
+                .replace(/: (\d+\.?\d*)/g, ': <span class="json-number">$1</span>')
+                .replace(/: (true|false)/g, ': <span class="json-boolean">$1</span>')
+                .replace(/: null/g, ': <span class="json-null">null</span>');
+
+            jsonEl.innerHTML = `// ${title}\n${highlighted}`;
+
+            // Log to browser console
+            console.log(`=== ${title} ===`);
+            console.log(data);
+        }
+
+        function clearJsonDisplay() {
+            document.getElementById('json-content').textContent = '// Cleared';
+            document.getElementById('console-log').innerHTML = '<div class="console-entry info">[INFO] Console cleared</div>';
+        }
+
+        // Load connected accounts
+        async function loadConnectedAccounts() {
+            try {
+                logToConsole('Fetching connected accounts...');
+
+                const response = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/api-key`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Connected accounts:', data);
+
+                    if (data.api_keys && data.api_keys.length > 0) {
+                        updateGeminiStatus(true, data.api_keys[0]);
+                        renderConnectedAccounts(data.api_keys);
+                        updateContinueSection(true);
+                        logToConsole(`Found ${data.api_keys.length} connected account(s)`, 'success');
+                    } else {
+                        updateGeminiStatus(false);
+                        updateContinueSection(false);
+                        logToConsole('No connected accounts found', 'info');
+                    }
+                }
+            } catch (error) {
+                logToConsole(`Error loading accounts: ${error.message}`, 'error');
+            }
+        }
+
+        function updateGeminiStatus(connected, account = null) {
+            const statusEl = document.getElementById('gemini-status');
+            const connectBtn = document.getElementById('gemini-connect-btn');
+            const fetchBtn = document.getElementById('gemini-fetch-btn');
+            const card = document.getElementById('gemini-card');
+
+            if (connected) {
+                statusEl.innerHTML = `
+                    <span class="status-dot connected"></span>
+                    <span>Connected ${account?.label ? `(${account.label})` : ''}</span>
+                `;
+                card.classList.add('connected');
+                connectBtn.textContent = 'Reconnect';
+                fetchBtn.style.display = 'block';
+            } else {
+                statusEl.innerHTML = `
+                    <span class="status-dot disconnected"></span>
+                    <span>Not connected</span>
+                `;
+                card.classList.remove('connected');
+                connectBtn.textContent = 'Connect';
+                fetchBtn.style.display = 'none';
+            }
+        }
+
+        function renderConnectedAccounts(accounts) {
+            const section = document.getElementById('connected-accounts-section');
+            const list = document.getElementById('account-list');
+
+            if (accounts.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            list.innerHTML = accounts.map(acc => `
+                <div class="account-row">
+                    <div class="account-info-row">
+                        <div class="account-icon">
+                            <svg width="20" height="20" viewBox="0 0 48 48" fill="none">
+                                <path d="M24 8L16 16H32L24 8Z" fill="white"/>
+                                <path d="M24 40L32 32H16L24 40Z" fill="white"/>
+                                <rect x="20" y="16" width="8" height="16" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="account-meta">
+                            <span class="account-eyebrow">API key route</span>
+                            <h4>${acc.label || 'Gemini Account'}</h4>
+                            <div class="account-detail-strip">
+                                <span class="account-state-badge">${acc.status}</span>
+                                <span>Last sync: ${acc.last_synced_at ? new Date(acc.last_synced_at).toLocaleString() : 'Never'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-actions">
+                        <button class="btn btn-outline btn-sm" onclick="syncAccount('${acc.id}')">Sync</button>
+                        <button class="btn btn-outline btn-sm btn-danger" onclick="disconnectAccount('${acc.id}')">Disconnect</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gemini connection
+        function connectGemini() {
+            document.getElementById('gemini-modal').style.display = 'flex';
+        }
+
+        function hideGeminiModal() {
+            document.getElementById('gemini-modal').style.display = 'none';
+            document.getElementById('gemini-error').style.display = 'none';
+        }
+
+        async function handleGeminiConnect(event) {
+            event.preventDefault();
+
+            const apiKey = document.getElementById('api-key').value.trim();
+            const apiSecret = document.getElementById('api-secret').value.trim();
+            const label = document.getElementById('key-label').value.trim();
+            const errorEl = document.getElementById('gemini-error');
+            const btn = document.getElementById('gemini-submit-btn');
+
+            errorEl.style.display = 'none';
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Connecting...';
+
+            logToConsole('Attempting to connect Gemini account...');
+
+            try {
+                const response = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/api-key/connect`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        api_key: apiKey,
+                        api_secret: apiSecret,
+                        label: label || undefined
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Connection failed');
+                }
+
+                logToConsole('Gemini account connected successfully!', 'success');
+                displayJson(data, 'Gemini Connection Response');
+
+                hideGeminiModal();
+                showToast('Gemini connected successfully!', 'success');
+                loadConnectedAccounts();
+
+            } catch (error) {
+                logToConsole(`Connection failed: ${error.message}`, 'error');
+                errorEl.textContent = error.message;
+                errorEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Connect';
+            }
+        }
+
+        // Fetch Gemini data (API Key - port 8004)
+        async function fetchGeminiData() {
+            logToConsole('[SOURCE: API_KEY] Fetching all Gemini data via API Key...');
+
+            const allData = {
+                balances: null,
+                trades: null,
+                transfers: null,
+                orders: null,
+                volume: null
+            };
+
+            try {
+                // Fetch balances
+                logToConsole('Fetching balances...');
+                const balancesRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/balances`);
+                if (balancesRes.ok) {
+                    allData.balances = await balancesRes.json();
+                    logToConsole(`Got ${allData.balances.balances?.length || 0} balance entries`, 'success');
+                }
+
+                // Fetch trades
+                logToConsole('Fetching trades...');
+                const tradesRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/trades?limit=50`);
+                if (tradesRes.ok) {
+                    allData.trades = await tradesRes.json();
+                    logToConsole(`Got ${allData.trades.trades?.length || 0} trades`, 'success');
+                }
+
+                // Fetch transfers
+                logToConsole('Fetching transfers...');
+                const transfersRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/transfers?limit=50`);
+                if (transfersRes.ok) {
+                    allData.transfers = await transfersRes.json();
+                    logToConsole(`Got ${allData.transfers.transfers?.length || 0} transfers`, 'success');
+                }
+
+                // Fetch orders
+                logToConsole('Fetching active orders...');
+                const ordersRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/orders`);
+                if (ordersRes.ok) {
+                    allData.orders = await ordersRes.json();
+                    logToConsole(`Got ${allData.orders.orders?.length || 0} active orders`, 'success');
+                }
+
+                // Fetch volume
+                logToConsole('Fetching trade volume...');
+                const volumeRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/volume`);
+                if (volumeRes.ok) {
+                    allData.volume = await volumeRes.json();
+                    logToConsole('Got trade volume data', 'success');
+                }
+
+                // Console log API key raw data
+                console.group('%c[SOURCE: API_KEY] Complete Gemini API Key Data', 'color: #6366F1; font-weight: bold; font-size: 14px;');
+                console.log('%cData fetched via API Key (Gemini API Service :8004)', 'color: #6366F1;');
+                console.log('Raw data:', allData);
+                console.log('JSON:', JSON.stringify(allData, null, 2));
+                console.groupEnd();
+
+                displayJson(allData, '[SOURCE: API_KEY] Complete Gemini Data');
+                showToast('Data fetched successfully!', 'success');
+
+            } catch (error) {
+                logToConsole(`[SOURCE: API_KEY] Error fetching data: ${error.message}`, 'error');
+                showToast('Error fetching data', 'error');
+            }
+        }
+
+        async function syncAccount(accountId) {
+            logToConsole(`Syncing account ${accountId}...`);
+            showToast('Syncing...', 'success');
+
+            try {
+                const response = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/sync`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    logToConsole(`Synced ${data.holdings_synced} holdings, ${data.transactions_synced} transactions`, 'success');
+                    displayJson(data, 'Sync Result');
+                    showToast('Sync complete!', 'success');
+                    loadConnectedAccounts();
+                } else {
+                    throw new Error(data.detail || 'Sync failed');
+                }
+            } catch (error) {
+                logToConsole(`Sync failed: ${error.message}`, 'error');
+                showToast('Sync failed', 'error');
+            }
+        }
+
+        async function disconnectAccount(accountId) {
+            if (!confirm('Are you sure you want to disconnect this account?')) return;
+
+            logToConsole(`Disconnecting account ${accountId}...`);
+
+            try {
+                const response = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/api-key/${accountId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    logToConsole('Account disconnected', 'success');
+                    showToast('Account disconnected', 'success');
+                    loadConnectedAccounts();
+                    updateGeminiStatus(false);
+                }
+            } catch (error) {
+                logToConsole(`Disconnect failed: ${error.message}`, 'error');
+                showToast('Disconnect failed', 'error');
+            }
+        }
+
+        // ==========================================
+        // Coinbase API Key Functions
+        // ==========================================
+
+        async function loadCoinbaseStatus() {
+            try {
+                const response = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/api-key/status`);
+                if (response.ok) {
+                    const data = await response.json();
+                    updateCoinbaseStatus(true, data);
+                } else {
+                    updateCoinbaseStatus(false);
+                }
+            } catch (error) {
+                console.log('Coinbase status check failed:', error.message);
+                updateCoinbaseStatus(false);
+            }
+        }
+
+        function updateCoinbaseStatus(connected, data = null) {
+            const statusEl = document.getElementById('coinbase-status');
+            const connectBtn = document.getElementById('coinbase-connect-btn');
+            const fetchBtn = document.getElementById('coinbase-fetch-btn');
+            const card = document.getElementById('coinbase-card');
+
+            if (connected) {
+                statusEl.innerHTML = `<span class="status-dot connected"></span><span>Connected${data?.label ? ` - ${data.label}` : ''}</span>`;
+                card.classList.add('connected');
+                connectBtn.textContent = 'Reconnect';
+                fetchBtn.style.display = 'inline-block';
+            } else {
+                statusEl.innerHTML = '<span class="status-dot disconnected"></span><span>Not connected</span>';
+                card.classList.remove('connected');
+                connectBtn.textContent = 'Enter API Keys';
+                fetchBtn.style.display = 'none';
+            }
+        }
+
+        function connectCoinbase() {
+            document.getElementById('coinbase-modal').style.display = 'flex';
+        }
+
+        function hideCoinbaseModal() {
+            document.getElementById('coinbase-modal').style.display = 'none';
+            document.getElementById('coinbase-error').style.display = 'none';
+        }
+
+        async function handleCoinbaseConnect(event) {
+            event.preventDefault();
+
+            const apiKey = document.getElementById('coinbase-api-key').value.trim();
+            const apiSecret = document.getElementById('coinbase-api-secret').value.trim();
+            const label = document.getElementById('coinbase-key-label').value.trim();
+            const errorEl = document.getElementById('coinbase-error');
+            const btn = document.getElementById('coinbase-submit-btn');
+
+            errorEl.style.display = 'none';
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Connecting...';
+
+            logToConsole('Attempting to connect Coinbase account...');
+
+            try {
+                const response = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/api-key/connect`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        api_key: apiKey,
+                        api_secret: apiSecret,
+                        label: label || undefined
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Connection failed');
+                }
+
+                logToConsole('Coinbase account connected successfully!', 'success');
+                displayJson(data, 'Coinbase Connection Response');
+
+                hideCoinbaseModal();
+                showToast('Coinbase connected successfully!', 'success');
+                loadCoinbaseStatus();
+
+            } catch (error) {
+                logToConsole(`Connection failed: ${error.message}`, 'error');
+                errorEl.textContent = error.message;
+                errorEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Connect';
+            }
+        }
+
+        // Fetch Coinbase data (API Key - port 8005)
+        async function fetchCoinbaseData() {
+            logToConsole('[SOURCE: API_KEY] Fetching all Coinbase data via API Key...');
+
+            const allData = {
+                accounts: null,
+                transactions: null,
+                trades: null,
+                orders: null
+            };
+
+            try {
+                // Fetch accounts/balances
+                logToConsole('Fetching accounts...');
+                const accountsRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/accounts`);
+                if (accountsRes.ok) {
+                    allData.accounts = await accountsRes.json();
+                    logToConsole(`Got ${allData.accounts.accounts?.length || 0} accounts`, 'success');
+                }
+
+                // Fetch transactions
+                logToConsole('Fetching transactions...');
+                const transactionsRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/transactions?limit=50`);
+                if (transactionsRes.ok) {
+                    allData.transactions = await transactionsRes.json();
+                    logToConsole(`Got ${allData.transactions.transactions?.length || 0} transactions`, 'success');
+                }
+
+                // Fetch trades/fills
+                logToConsole('Fetching trades...');
+                const tradesRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/trades?limit=50`);
+                if (tradesRes.ok) {
+                    allData.trades = await tradesRes.json();
+                    logToConsole(`Got ${allData.trades.trades?.length || 0} trades`, 'success');
+                }
+
+                // Fetch orders
+                logToConsole('Fetching orders...');
+                const ordersRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/orders`);
+                if (ordersRes.ok) {
+                    allData.orders = await ordersRes.json();
+                    logToConsole(`Got ${allData.orders.orders?.length || 0} orders`, 'success');
+                }
+
+                // Console log Coinbase API key raw data
+                console.group('%c[SOURCE: API_KEY] Complete Coinbase API Key Data', 'color: #6366F1; font-weight: bold; font-size: 14px;');
+                console.log('%cData fetched via API Key (Coinbase API Service :8005)', 'color: #6366F1;');
+                console.log('Raw data:', allData);
+                console.log('JSON:', JSON.stringify(allData, null, 2));
+                console.groupEnd();
+
+                displayJson(allData, '[SOURCE: API_KEY] Complete Coinbase Data');
+                showToast('Coinbase data fetched successfully!', 'success');
+
+            } catch (error) {
+                logToConsole(`[SOURCE: API_KEY] Error fetching Coinbase data: ${error.message}`, 'error');
+                showToast('Error fetching Coinbase data', 'error');
+            }
+        }
+
+        async function disconnectCoinbaseAccount(accountId) {
+            if (!confirm('Are you sure you want to disconnect this Coinbase account?')) return;
+
+            logToConsole(`Disconnecting Coinbase account ${accountId}...`);
+
+            try {
+                const response = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/api-key/${accountId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    logToConsole('Coinbase account disconnected', 'success');
+                    showToast('Coinbase account disconnected', 'success');
+                    loadCoinbaseStatus();
+                    updateCoinbaseStatus(false);
+                }
+            } catch (error) {
+                logToConsole(`Disconnect failed: ${error.message}`, 'error');
+                showToast('Disconnect failed', 'error');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('gemini-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'gemini-modal') hideGeminiModal();
+        });
+
+        document.getElementById('coinbase-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'coinbase-modal') hideCoinbaseModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                hideGeminiModal();
+                hideCoinbaseModal();
+            }
+        });
+
+        // Continue to Portfolio
+        function continueToPortfolio() {
+            window.location.href = isPreviewMode ? 'portfolio.html?preview=1' : 'portfolio.html';
+        }
+
+        // Update continue section based on connection status
+        function updateContinueSection(hasConnectedWallet) {
+            const message = document.getElementById('continue-message');
+            if (hasConnectedWallet) {
+                message.textContent = 'Your wallet is connected! View your holdings and transaction history.';
+            } else {
+                message.textContent = 'Connect a wallet above, then continue to see your holdings and transactions.';
+            }
+        }
+
+        // =============================================
+        // OAuth Functions (Integration Service - 8002)
+        // =============================================
+
+        // Connect via OAuth
+        async function connectGeminiOAuth() {
+            logToConsole('Starting Gemini OAuth flow...');
+
+            try {
+                const response = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/gemini/connect`);
+                const data = await response.json();
+
+                if (response.ok && data.authorization_url) {
+                    logToConsole('Got authorization URL, redirecting to Gemini...', 'success');
+                    displayJson(data, 'OAuth Connect Response');
+
+                    // Log the URL for debugging
+                    console.log('=== OAUTH AUTHORIZATION URL ===');
+                    console.log(data.authorization_url);
+
+                    // Redirect to Gemini OAuth page
+                    window.location.href = data.authorization_url;
+                } else {
+                    throw new Error(data.detail || 'Failed to get authorization URL');
+                }
+            } catch (error) {
+                logToConsole(`OAuth connect failed: ${error.message}`, 'error');
+                showToast('OAuth connection failed', 'error');
+            }
+        }
+
+        // Load OAuth connected accounts
+        async function loadOAuthAccounts() {
+            try {
+                logToConsole('Fetching OAuth connected accounts...');
+
+                const response = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('=== OAUTH ACCOUNTS RAW RESPONSE ===');
+                    console.log(JSON.stringify(data, null, 2));
+
+                    if (data.accounts && data.accounts.length > 0) {
+                        updateGeminiOAuthStatus(true, data.accounts[0]);
+                        renderOAuthAccounts(data.accounts);
+                        updateContinueSection(true);
+                        logToConsole(`Found ${data.accounts.length} OAuth account(s)`, 'success');
+                    } else {
+                        updateGeminiOAuthStatus(false);
+                        logToConsole('No OAuth accounts found', 'info');
+                    }
+                }
+            } catch (error) {
+                logToConsole(`Error loading OAuth accounts: ${error.message}`, 'error');
+            }
+        }
+
+        function updateGeminiOAuthStatus(connected, account = null) {
+            const statusEl = document.getElementById('gemini-oauth-status');
+            const connectBtn = document.getElementById('gemini-oauth-connect-btn');
+            const fetchBtn = document.getElementById('gemini-oauth-fetch-btn');
+            const card = document.getElementById('gemini-oauth-card');
+
+            if (connected) {
+                statusEl.innerHTML = `
+                    <span class="status-dot connected"></span>
+                    <span>Connected via OAuth</span>
+                `;
+                card.classList.add('connected');
+                connectBtn.textContent = 'Reconnect';
+                fetchBtn.style.display = 'block';
+            } else {
+                statusEl.innerHTML = `
+                    <span class="status-dot disconnected"></span>
+                    <span>Not connected</span>
+                `;
+                card.classList.remove('connected');
+                connectBtn.textContent = 'Connect with Gemini';
+                fetchBtn.style.display = 'none';
+            }
+        }
+
+        function renderOAuthAccounts(accounts) {
+            const section = document.getElementById('oauth-accounts-section');
+            const list = document.getElementById('oauth-account-list');
+
+            if (accounts.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            list.innerHTML = accounts.map(acc => `
+                <div class="account-row">
+                    <div class="account-info-row">
+                        <div class="account-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div class="account-meta">
+                            <span class="account-eyebrow">OAuth workspace</span>
+                            <h4>Gemini (OAuth)</h4>
+                            <div class="account-detail-strip">
+                                <span class="account-state-badge">${acc.provider}</span>
+                                <span>Status: ${acc.status}</span>
+                                <span>Last sync: ${acc.last_synced_at ? new Date(acc.last_synced_at).toLocaleString() : 'Never'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-actions">
+                        <button class="btn btn-outline btn-sm" onclick="syncOAuthAccount('${acc.id}')">Sync</button>
+                        <button class="btn btn-outline btn-sm btn-danger" onclick="disconnectOAuthAccount('${acc.id}')">Disconnect</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Fetch OAuth data (using Integration Service)
+        async function fetchOAuthData() {
+            logToConsole('Fetching OAuth account data...');
+
+            try {
+                // First get accounts to trigger a sync
+                const accountsRes = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts`);
+                const accountsData = await accountsRes.json();
+
+                displayJson(accountsData, 'OAuth Accounts Data');
+                showToast('OAuth data fetched!', 'success');
+
+            } catch (error) {
+                logToConsole(`Error fetching OAuth data: ${error.message}`, 'error');
+                showToast('Error fetching OAuth data', 'error');
+            }
+        }
+
+        // Sync OAuth account
+        async function syncOAuthAccount(accountId) {
+            logToConsole(`Syncing OAuth account ${accountId}...`);
+            showToast('Syncing OAuth account...', 'success');
+
+            try {
+                const response = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts/${accountId}/sync`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+                console.log('=== OAUTH SYNC RAW RESPONSE ===');
+                console.log(JSON.stringify(data, null, 2));
+
+                if (response.ok) {
+                    logToConsole('OAuth sync completed!', 'success');
+                    displayJson(data, 'OAuth Sync Result');
+                    showToast('OAuth sync complete!', 'success');
+                    loadOAuthAccounts();
+                } else {
+                    throw new Error(data.detail || 'Sync failed');
+                }
+            } catch (error) {
+                logToConsole(`OAuth sync failed: ${error.message}`, 'error');
+                showToast('OAuth sync failed', 'error');
+            }
+        }
+
+        // Disconnect OAuth account
+        async function disconnectOAuthAccount(accountId) {
+            if (!confirm('Are you sure you want to disconnect this OAuth account?')) return;
+
+            logToConsole(`Disconnecting OAuth account ${accountId}...`);
+
+            try {
+                const response = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts/${accountId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    logToConsole('OAuth account disconnected', 'success');
+                    showToast('OAuth account disconnected', 'success');
+                    loadOAuthAccounts();
+                    updateGeminiOAuthStatus(false);
+                } else {
+                    const data = await response.json();
+                    throw new Error(data.detail || 'Disconnect failed');
+                }
+            } catch (error) {
+                logToConsole(`OAuth disconnect failed: ${error.message}`, 'error');
+                showToast('OAuth disconnect failed', 'error');
+            }
+        }
+
+        // Test Integration Service connection
+        async function testIntegrationService() {
+            logToConsole('Testing Integration Service connection...');
+
+            try {
+                const response = await fetch(`${INTEGRATION_SERVICE_URL}/health`);
+                const data = await response.json();
+
+                displayJson(data, 'Integration Service Health');
+                logToConsole(`Integration Service: ${data.status}`, 'success');
+            } catch (error) {
+                logToConsole(`Integration Service error: ${error.message}`, 'error');
+            }
+        }
+
+        // =============================================
+        // OAuth Data Viewer Functions
+        // =============================================
+
+        let currentOAuthAccountId = null;
+        let oauthAccountData = null;
+
+        // Tab switching
+        function showDataTab(tabName, triggerEl = null) {
+            // Update tab buttons
+            document.querySelectorAll('#oauth-data-section .data-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            const activeTab = triggerEl || document.querySelector(`#oauth-data-section .data-tab[data-oauth-tab="${tabName}"]`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            // Update content sections
+            document.querySelectorAll('#oauth-data-section .data-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-content`).classList.add('active');
+        }
+
+        // Fetch all OAuth account data
+        async function fetchAllOAuthData() {
+            if (!currentOAuthAccountId) {
+                showToast('No OAuth account connected', 'error');
+                return;
+            }
+
+            logToConsole('[SOURCE: OAUTH] Fetching all OAuth account data...');
+            document.getElementById('refresh-oauth-data-btn').innerHTML = '<span class="loading-spinner"></span> Loading...';
+
+            try {
+                const response = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts/${currentOAuthAccountId}/data`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    oauthAccountData = data;
+
+                    // ========== DETAILED OAUTH RAW DATA CONSOLE LOGGING ==========
+                    console.group('%c[SOURCE: OAUTH] Complete Gemini OAuth Data', 'color: #10B981; font-weight: bold; font-size: 14px;');
+                    console.log('%cData fetched via OAuth 2.0 (Integration Service :8002)', 'color: #10B981;');
+                    console.log('%cScopes: account:read, balances:read, history:read, orders:read, payments:read', 'color: #10B981;');
+                    console.log('---');
+
+                    console.group('%c[OAUTH] Account Info (scope: account:read)', 'color: #60A5FA; font-weight: bold;');
+                    console.log('Raw data:', data.account_info);
+                    console.log('JSON:', JSON.stringify(data.account_info, null, 2));
+                    console.groupEnd();
+
+                    console.group('%c[OAUTH] Balances (scope: balances:read)', 'color: #60A5FA; font-weight: bold;');
+                    console.log(`Count: ${data.balances?.length || 0}`);
+                    console.log('Raw data:', data.balances);
+                    console.log('JSON:', JSON.stringify(data.balances, null, 2));
+                    console.groupEnd();
+
+                    console.group('%c[OAUTH] Trade History (scope: history:read)', 'color: #60A5FA; font-weight: bold;');
+                    console.log(`Count: ${data.trades?.length || 0}`);
+                    console.log('Raw data:', data.trades);
+                    console.log('JSON:', JSON.stringify(data.trades, null, 2));
+                    console.groupEnd();
+
+                    console.group('%c[OAUTH] Transfers (scope: history:read)', 'color: #60A5FA; font-weight: bold;');
+                    console.log(`Count: ${data.transfers?.length || 0}`);
+                    console.log('Raw data:', data.transfers);
+                    console.log('JSON:', JSON.stringify(data.transfers, null, 2));
+                    console.groupEnd();
+
+                    console.group('%c[OAUTH] Active Orders (scope: orders:read)', 'color: #60A5FA; font-weight: bold;');
+                    console.log(`Count: ${data.orders?.length || 0}`);
+                    console.log('Raw data:', data.orders);
+                    console.log('JSON:', JSON.stringify(data.orders, null, 2));
+                    console.groupEnd();
+
+                    console.group('%c[OAUTH] Payment Methods (scope: payments:read)', 'color: #60A5FA; font-weight: bold;');
+                    console.log(`Count: ${data.payment_methods?.length || 0}`);
+                    console.log('Raw data:', data.payment_methods);
+                    console.log('JSON:', JSON.stringify(data.payment_methods, null, 2));
+                    console.groupEnd();
+
+                    console.groupEnd();
+                    // ========== END OAUTH LOGGING ==========
+
+                    displayJson(data, '[SOURCE: OAUTH] Complete Gemini OAuth Account Data');
+
+                    // Render all sections
+                    renderAccountInfo(data.account_info);
+                    renderBalances(data.balances);
+                    renderTrades(data.trades);
+                    renderTransfers(data.transfers);
+                    renderOrders(data.orders);
+                    renderPaymentMethods(data.payment_methods);
+
+                    logToConsole(`[SOURCE: OAUTH] Fetched: account_info, ${data.balances?.length || 0} balances, ${data.trades?.length || 0} trades, ${data.transfers?.length || 0} transfers, ${data.orders?.length || 0} orders, ${data.payment_methods?.length || 0} payment methods`, 'success');
+                    showToast('OAuth data fetched successfully!', 'success');
+                } else {
+                    throw new Error(data.detail || 'Failed to fetch OAuth data');
+                }
+            } catch (error) {
+                logToConsole(`[SOURCE: OAUTH] Error fetching OAuth data: ${error.message}`, 'error');
+                showToast('Error fetching OAuth data', 'error');
+            } finally {
+                document.getElementById('refresh-oauth-data-btn').innerHTML = 'Refresh Data';
+            }
+        }
+
+        // Render account info (scope: account:read)
+        function renderAccountInfo(accountInfo) {
+            const container = document.getElementById('account-info-list');
+
+            if (!accountInfo || Object.keys(accountInfo).length === 0) {
+                container.innerHTML = '<div class="empty-state">No account info available (scope: account:read)</div>';
+                return;
+            }
+
+            // Build key-value display for account info
+            const fields = Object.entries(accountInfo);
+            container.innerHTML = `
+                <div style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: var(--surface-light); border-radius: 0.5rem;">
+                    <span style="font-size: 0.75rem; color: var(--success); font-weight: 600;">SOURCE: OAuth 2.0 | Scope: account:read</span>
+                </div>
+                ${fields.map(([key, value]) => `
+                    <div class="balance-card">
+                        <div class="balance-info">
+                            <span class="balance-symbol" style="font-size: 0.875rem; min-width: 200px;">${key}</span>
+                        </div>
+                        <div style="color: var(--text); word-break: break-all; max-width: 600px; text-align: right;">
+                            ${typeof value === 'object' ? '<pre style="margin:0; font-size:0.75rem; text-align:left;">' + JSON.stringify(value, null, 2) + '</pre>' : value}
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Render balances
+        function renderBalances(balances) {
+            const container = document.getElementById('balances-list');
+
+            if (!balances || balances.length === 0) {
+                container.innerHTML = '<div class="empty-state">No balances found</div>';
+                return;
+            }
+
+            // Filter to non-zero balances and sort by USD value
+            const nonZeroBalances = balances.filter(b => parseFloat(b.amount || 0) > 0);
+
+            if (nonZeroBalances.length === 0) {
+                container.innerHTML = '<div class="empty-state">No non-zero balances</div>';
+                return;
+            }
+
+            const totalUsd = nonZeroBalances.reduce((sum, b) => sum + parseFloat(b.amountNotional || 0), 0);
+
+            container.innerHTML = `
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem 1rem; background: var(--surface-light); border-radius: 0.5rem;">
+                    <span style="font-size: 0.75rem; color: var(--success); font-weight: 600;">SOURCE: OAuth 2.0 | Scope: balances:read</span>
+                </div>
+                <div style="margin-bottom: 1rem; padding: 1rem; background: linear-gradient(135deg, var(--primary) 0%, #1a5a8a 100%); border-radius: 0.75rem; color: white;">
+                    <div style="font-size: 0.875rem; opacity: 0.8;">Total Portfolio Value</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;">$${totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                </div>
+                ${nonZeroBalances.map(b => `
+                    <div class="balance-card">
+                        <div class="balance-info">
+                            <span class="balance-symbol">${b.currency || 'N/A'}</span>
+                            <span class="balance-amount">${parseFloat(b.amount || 0).toFixed(8)}</span>
+                        </div>
+                        <div class="balance-usd">$${parseFloat(b.amountNotional || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Render trades (scope: history:read)
+        function renderTrades(trades) {
+            const container = document.getElementById('trades-list');
+
+            if (!trades || trades.length === 0) {
+                container.innerHTML = '<div class="empty-state">No trades found (scope: history:read)</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem 1rem; background: var(--surface-light); border-radius: 0.5rem;">
+                    <span style="font-size: 0.75rem; color: var(--success); font-weight: 600;">SOURCE: OAuth 2.0 | Scope: history:read | ${trades.length} trade(s)</span>
+                </div>
+                <div class="responsive-table-shell">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Symbol</th>
+                                <th>Side</th>
+                                <th>Amount</th>
+                                <th>Price</th>
+                                <th>Fee</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${trades.map(t => `
+                                <tr>
+                                    <td data-label="Date">${t.timestamp ? new Date(t.timestamp * 1000).toLocaleString() : 'N/A'}</td>
+                                    <td data-label="Symbol">${t.symbol || 'N/A'}</td>
+                                    <td data-label="Side" style="color: ${t.type === 'Buy' ? 'var(--success)' : 'var(--error)'}">${t.type || 'N/A'}</td>
+                                    <td data-label="Amount">${parseFloat(t.amount || 0).toFixed(8)}</td>
+                                    <td data-label="Price">$${parseFloat(t.price || 0).toFixed(2)}</td>
+                                    <td data-label="Fee">${parseFloat(t.fee_amount || 0).toFixed(4)} ${t.fee_currency || ''}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Render transfers (scope: history:read)
+        function renderTransfers(transfers) {
+            const container = document.getElementById('transfers-list');
+
+            if (!transfers || transfers.length === 0) {
+                container.innerHTML = '<div class="empty-state">No transfers found (scope: history:read)</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem 1rem; background: var(--surface-light); border-radius: 0.5rem;">
+                    <span style="font-size: 0.75rem; color: var(--success); font-weight: 600;">SOURCE: OAuth 2.0 | Scope: history:read | ${transfers.length} transfer(s)</span>
+                </div>
+                <div class="responsive-table-shell">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Currency</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${transfers.map(t => `
+                                <tr>
+                                    <td data-label="Date">${t.timestampms ? new Date(t.timestampms).toLocaleString() : 'N/A'}</td>
+                                    <td data-label="Type">${t.type || 'N/A'}</td>
+                                    <td data-label="Currency">${t.currency || 'N/A'}</td>
+                                    <td data-label="Amount">${parseFloat(t.amount || 0).toFixed(8)}</td>
+                                    <td data-label="Status" style="color: ${t.status === 'Complete' ? 'var(--success)' : 'var(--warning)'}">${t.status || 'N/A'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Render orders (scope: orders:read)
+        function renderOrders(orders) {
+            const container = document.getElementById('orders-list');
+
+            if (!orders || orders.length === 0) {
+                container.innerHTML = '<div class="empty-state">No active orders (scope: orders:read)</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem 1rem; background: var(--surface-light); border-radius: 0.5rem;">
+                    <span style="font-size: 0.75rem; color: var(--success); font-weight: 600;">SOURCE: OAuth 2.0 | Scope: orders:read | ${orders.length} order(s)</span>
+                </div>
+                <div class="responsive-table-shell">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Symbol</th>
+                                <th>Side</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${orders.map(o => `
+                                <tr>
+                                    <td data-label="Order ID">${o.order_id || 'N/A'}</td>
+                                    <td data-label="Symbol">${o.symbol || 'N/A'}</td>
+                                    <td data-label="Side" style="color: ${o.side === 'buy' ? 'var(--success)' : 'var(--error)'}">${o.side || 'N/A'}</td>
+                                    <td data-label="Type">${o.type || 'N/A'}</td>
+                                    <td data-label="Price">$${parseFloat(o.price || 0).toFixed(2)}</td>
+                                    <td data-label="Amount">${parseFloat(o.original_amount || 0).toFixed(8)}</td>
+                                    <td data-label="Status">${o.is_live ? 'Live' : 'N/A'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Render payment methods (scope: payments:read)
+        function renderPaymentMethods(paymentMethods) {
+            const container = document.getElementById('payments-list');
+
+            if (!paymentMethods || paymentMethods.length === 0) {
+                container.innerHTML = '<div class="empty-state">No payment methods found (scope: payments:read)</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem 1rem; background: var(--surface-light); border-radius: 0.5rem;">
+                    <span style="font-size: 0.75rem; color: var(--success); font-weight: 600;">SOURCE: OAuth 2.0 | Scope: payments:read | ${paymentMethods.length} method(s)</span>
+                </div>
+                <div class="responsive-table-shell">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Bank Name</th>
+                                <th>Account</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${paymentMethods.map(p => `
+                                <tr>
+                                    <td data-label="Type">${p.type || 'N/A'}</td>
+                                    <td data-label="Bank Name">${p.bankName || p.bank_name || 'N/A'}</td>
+                                    <td data-label="Account">****${p.last4 || p.accountNumber?.slice(-4) || 'N/A'}</td>
+                                    <td data-label="Status" style="color: ${p.status === 'Active' || p.verified ? 'var(--success)' : 'var(--warning)'}">${p.status || (p.verified ? 'Verified' : 'Pending')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Update loadOAuthAccounts to also set currentOAuthAccountId
+        const originalLoadOAuthAccounts = loadOAuthAccounts;
+        loadOAuthAccounts = async function() {
+            try {
+                logToConsole('Fetching OAuth connected accounts...');
+
+                const response = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('=== OAUTH ACCOUNTS RAW RESPONSE ===');
+                    console.log(JSON.stringify(data, null, 2));
+
+                    if (data.accounts && data.accounts.length > 0) {
+                        // Find first connected account
+                        const connectedAccount = data.accounts.find(a => a.status === 'connected') || data.accounts[0];
+                        currentOAuthAccountId = connectedAccount.id;
+
+                        updateGeminiOAuthStatus(true, connectedAccount);
+                        renderOAuthAccounts(data.accounts);
+                        updateContinueSection(true);
+                        logToConsole(`Found ${data.accounts.length} OAuth account(s)`, 'success');
+
+                        // Show data section and fetch data
+                        document.getElementById('oauth-data-section').style.display = 'block';
+                        fetchAllOAuthData();
+                    } else {
+                        currentOAuthAccountId = null;
+                        updateGeminiOAuthStatus(false);
+                        document.getElementById('oauth-data-section').style.display = 'none';
+                        logToConsole('No OAuth accounts found', 'info');
+                    }
+                }
+            } catch (error) {
+                logToConsole(`Error loading OAuth accounts: ${error.message}`, 'error');
+            }
+        };
+        // ==========================================
+        // MetaMask Integration
+        // ==========================================
+
+        function isMetaMaskInstalled() {
+            return typeof window.ethereum !== 'undefined' && window.ethereum.isMetaMask;
+        }
+
+        async function connectMetaMask() {
+            if (!isMetaMaskInstalled()) {
+                showToast('MetaMask is not installed. Please install the MetaMask browser extension.', 'error');
+                return;
+            }
+
+            try {
+                // Force MetaMask account picker so user can choose which account
+                await window.ethereum.request({
+                    method: 'wallet_requestPermissions',
+                    params: [{ eth_accounts: {} }]
+                });
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                const walletAddress = accounts[0];
+                logToConsole(`MetaMask connected: ${walletAddress}`, 'success');
+
+                // Step 1: Request nonce from backend
+                showToast('Requesting verification...', 'info');
+                const nonceResp = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/nonce`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ wallet_address: walletAddress })
+                });
+
+                if (!nonceResp.ok) {
+                    const err = await nonceResp.json();
+                    throw new Error(err.detail || 'Failed to get nonce');
+                }
+
+                const { nonce, message } = await nonceResp.json();
+                logToConsole(`Nonce received, requesting signature...`, 'info');
+
+                // Step 2: Sign the message in MetaMask
+                const signature = await window.ethereum.request({
+                    method: 'personal_sign',
+                    params: [message, walletAddress]
+                });
+
+                logToConsole('Message signed, verifying...', 'info');
+
+                // Step 3: Verify signature on backend
+                const verifyResp = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        wallet_address: walletAddress,
+                        signature: signature,
+                        message: message
+                    })
+                });
+
+                if (!verifyResp.ok) {
+                    const err = await verifyResp.json();
+                    throw new Error(err.detail || 'Verification failed');
+                }
+
+                const wallet = await verifyResp.json();
+                currentMetaMaskWalletId = wallet.id;
+                showToast('MetaMask wallet connected successfully!', 'success');
+                logToConsole(`Wallet verified: ${wallet.wallet_address}`, 'success');
+
+                updateMetaMaskStatus(true, wallet);
+                loadMetaMaskWallets();
+
+            } catch (error) {
+                if (error.code === 4001) {
+                    showToast('Connection rejected by user', 'error');
+                } else {
+                    showToast(`MetaMask error: ${error.message}`, 'error');
+                }
+                logToConsole(`MetaMask error: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadMetaMaskWallets() {
+            try {
+                const resp = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/wallets`);
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data.wallets && data.wallets.length > 0) {
+                        const wallet = data.wallets[0];
+                        currentMetaMaskWalletId = wallet.id;
+                        updateMetaMaskStatus(true, wallet);
+
+                        // Show data section
+                        document.getElementById('metamask-section').style.display = 'block';
+
+                        // Show wallet info
+                        const walletInfo = document.getElementById('metamask-wallet-info');
+                        const shortAddr = wallet.wallet_address.slice(0, 6) + '...' + wallet.wallet_address.slice(-4);
+                        const chainBadges = (wallet.chain_ids || []).map(id => {
+                            const chainNames = {1:'ETH', 137:'Polygon', 42161:'Arbitrum', 10:'Optimism', 56:'BSC', 43114:'AVAX', 8453:'Base'};
+                            return `<span style="display:inline-block;padding:2px 8px;background:var(--primary);color:white;border-radius:4px;font-size:0.7rem;margin:2px;">${chainNames[id] || id}</span>`;
+                        }).join(' ');
+
+                        walletInfo.innerHTML = `
+                            <div class="wallet-summary-shell">
+                                <div class="wallet-summary-main">
+                                    <strong>Wallet</strong>
+                                    <code>${shortAddr}</code>
+                                    <span class="wallet-summary-meta">(${wallet.wallet_address})</span>
+                                </div>
+                                <div class="wallet-chain-badges">${chainBadges}</div>
+                            </div>
+                            ${wallet.last_synced_at ? `<div class="wallet-summary-sub">Last synced: ${new Date(wallet.last_synced_at).toLocaleString()}</div>` : ''}
+                        `;
+
+                        logToConsole(`MetaMask wallet loaded: ${wallet.wallet_address}`, 'success');
+                        fetchMetaMaskData();
+                    } else {
+                        updateMetaMaskStatus(false);
+                        document.getElementById('metamask-section').style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                logToConsole(`Error loading MetaMask wallets: ${error.message}`, 'error');
+            }
+        }
+
+        function updateMetaMaskStatus(connected, wallet) {
+            const statusEl = document.getElementById('metamask-status');
+            const connectBtn = document.getElementById('metamask-connect-btn');
+            const fetchBtn = document.getElementById('metamask-fetch-btn');
+            const disconnectBtn = document.getElementById('metamask-disconnect-btn');
+
+            if (connected && wallet) {
+                const shortAddr = wallet.wallet_address.slice(0, 6) + '...' + wallet.wallet_address.slice(-4);
+                statusEl.innerHTML = `<span class="status-dot connected"></span><span>Connected: ${shortAddr}</span>`;
+                connectBtn.style.display = 'none';
+                fetchBtn.style.display = 'inline-flex';
+                disconnectBtn.style.display = 'inline-flex';
+            } else {
+                statusEl.innerHTML = '<span class="status-dot disconnected"></span><span>Not connected</span>';
+                connectBtn.style.display = 'inline-flex';
+                fetchBtn.style.display = 'none';
+                disconnectBtn.style.display = 'none';
+            }
+        }
+
+        async function fetchMetaMaskData() {
+            try {
+                showToast('Fetching on-chain data...', 'info');
+                logToConsole('Fetching MetaMask balances and transactions...', 'info');
+
+                // Fetch balances and transactions in parallel
+                const [balancesResp, txResp] = await Promise.all([
+                    authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/balances`),
+                    authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/transactions?limit=50`)
+                ]);
+
+                // Render balances
+                if (balancesResp.ok) {
+                    const balancesData = await balancesResp.json();
+                    renderMetaMaskBalances(balancesData);
+                    logToConsole(`Fetched ${balancesData.balances.length} balance(s) across ${balancesData.total_chains} chain(s)`, 'success');
+                } else {
+                    const err = await balancesResp.json();
+                    logToConsole(`Balances error: ${err.detail}`, 'error');
+                }
+
+                // Render transactions
+                if (txResp.ok) {
+                    const txData = await txResp.json();
+                    renderMetaMaskTransactions(txData);
+                    logToConsole(`Fetched ${txData.total} transaction(s)`, 'success');
+                } else {
+                    const err = await txResp.json();
+                    logToConsole(`Transactions error: ${err.detail}`, 'error');
+                }
+
+                // Fetch chains
+                const chainsResp = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/chains`);
+                if (chainsResp.ok) {
+                    const chainsData = await chainsResp.json();
+                    renderMetaMaskChains(chainsData);
+                }
+
+                showToast('On-chain data loaded', 'success');
+
+            } catch (error) {
+                showToast(`Error fetching data: ${error.message}`, 'error');
+                logToConsole(`Fetch error: ${error.message}`, 'error');
+            }
+        }
+
+        function renderMetaMaskBalances(data) {
+            const container = document.getElementById('mm-balances-list');
+            if (!data.balances || data.balances.length === 0) {
+                container.innerHTML = '<div class="empty-state">No balances found across tracked chains</div>';
+                return;
+            }
+
+            // Group by chain
+            const byChain = {};
+            data.balances.forEach(b => {
+                if (!byChain[b.chain]) byChain[b.chain] = [];
+                byChain[b.chain].push(b);
+            });
+
+            let html = '';
+            for (const [chain, balances] of Object.entries(byChain)) {
+                html += `<div style="margin-bottom:1rem;">
+                    <h4 style="margin-bottom:0.5rem;color:var(--primary);">${chain}</h4>
+                    <div class="responsive-table-shell"><table class="data-table" style="width:100%;"><thead><tr>
+                        <th>Token</th><th>Balance</th><th>Type</th>
+                    </tr></thead><tbody>`;
+
+                balances.forEach(b => {
+                    const tokenType = b.contract_address ? 'ERC-20' : 'Native';
+                    let displayQty = b.quantity;
+                    // For ERC-20 with raw balance, format
+                    if (b.contract_address && b.decimals) {
+                        try {
+                            const raw = BigInt(b.quantity);
+                            const divisor = BigInt(10) ** BigInt(b.decimals);
+                            const whole = raw / divisor;
+                            const frac = raw % divisor;
+                            displayQty = `${whole}.${frac.toString().padStart(b.decimals, '0').slice(0, 6)}`;
+                        } catch(e) {
+                            displayQty = b.quantity;
+                        }
+                    }
+
+                    html += `<tr>
+                        <td data-label="Token"><strong>${b.symbol}</strong> ${b.name !== b.symbol ? `<span style="color:var(--text-secondary);font-size:0.8rem;">(${b.name})</span>` : ''}</td>
+                        <td data-label="Balance">${displayQty}</td>
+                        <td data-label="Type"><span style="padding:2px 6px;background:${tokenType === 'Native' ? 'var(--primary)' : 'var(--surface-light)'};color:${tokenType === 'Native' ? 'white' : 'var(--text)'};border-radius:4px;font-size:0.75rem;">${tokenType}</span></td>
+                    </tr>`;
+                });
+
+                html += '</tbody></table></div></div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderMetaMaskTransactions(data) {
+            const container = document.getElementById('mm-transactions-list');
+            if (!data.transactions || data.transactions.length === 0) {
+                container.innerHTML = '<div class="empty-state">No transactions found</div>';
+                return;
+            }
+
+            let html = `<div class="responsive-table-shell"><table class="data-table" style="width:100%;"><thead><tr>
+                <th>Time</th><th>Chain</th><th>Type</th><th>Amount</th><th>Token</th><th>Tx Hash</th>
+            </tr></thead><tbody>`;
+
+            data.transactions.forEach(tx => {
+                const sideColor = tx.side === 'receive' ? 'var(--success)' : 'var(--error, #ef4444)';
+                const sideIcon = tx.side === 'receive' ? '+' : '-';
+                const shortHash = tx.tx_hash.slice(0, 8) + '...' + tx.tx_hash.slice(-6);
+                const time = new Date(tx.timestamp).toLocaleString();
+
+                html += `<tr>
+                    <td data-label="Time" style="font-size:0.8rem;">${time}</td>
+                    <td data-label="Chain">${tx.chain}</td>
+                    <td data-label="Type" style="color:${sideColor};font-weight:600;">${sideIcon} ${tx.side}</td>
+                    <td data-label="Amount">${parseFloat(tx.value).toFixed(6)}</td>
+                    <td data-label="Token"><strong>${tx.symbol}</strong></td>
+                    <td data-label="Tx Hash"><code style="font-size:0.75rem;">${shortHash}</code></td>
+                </tr>`;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        function renderMetaMaskChains(data) {
+            const container = document.getElementById('mm-chains-list');
+            if (!data.chains || data.chains.length === 0) {
+                container.innerHTML = '<div class="empty-state">No chains available</div>';
+                return;
+            }
+
+            let html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;">';
+            data.chains.forEach(chain => {
+                html += `<div style="padding:1rem;background:var(--surface-light);border-radius:0.5rem;text-align:center;">
+                    <div style="font-weight:600;margin-bottom:0.25rem;">${chain.name}</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">Chain ID: ${chain.chain_id}</div>
+                    <div style="font-size:0.8rem;color:var(--primary);">Native: ${chain.native_symbol}</div>
+                </div>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function showMetaMaskTab(tabName, triggerEl = null) {
+            // Hide all MetaMask tabs
+            document.querySelectorAll('#metamask-section .data-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('#metamask-section .data-tab').forEach(el => el.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(`${tabName}-content`).classList.add('active');
+            const activeTab = triggerEl || document.querySelector(`#metamask-section .data-tab[data-mm-tab="${tabName}"]`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+        }
+
+        async function disconnectMetaMask() {
+            if (!currentMetaMaskWalletId) {
+                showToast('No wallet connected', 'error');
+                return;
+            }
+
+            if (!confirm('Are you sure you want to disconnect your MetaMask wallet?')) return;
+
+            try {
+                const resp = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/wallets/${currentMetaMaskWalletId}`, {
+                    method: 'DELETE'
+                });
+
+                if (resp.ok) {
+                    showToast('MetaMask wallet disconnected', 'success');
+                    currentMetaMaskWalletId = null;
+                    updateMetaMaskStatus(false);
+                    document.getElementById('metamask-section').style.display = 'none';
+                    logToConsole('MetaMask wallet disconnected', 'info');
+                } else {
+                    const err = await resp.json();
+                    showToast(`Error: ${err.detail}`, 'error');
+                }
+            } catch (error) {
+                showToast(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function syncMetaMask() {
+            try {
+                showToast('Syncing to portfolio...', 'info');
+                const resp = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/sync`, {
+                    method: 'POST'
+                });
+
+                if (resp.ok) {
+                    const result = await resp.json();
+                    showToast(`Synced ${result.holdings_synced} holdings and ${result.transactions_synced} transactions`, 'success');
+                    logToConsole(`Portfolio sync complete: ${result.holdings_synced} holdings, ${result.transactions_synced} transactions`, 'success');
+                } else {
+                    const err = await resp.json();
+                    showToast(`Sync error: ${err.detail}`, 'error');
+                }
+            } catch (error) {
+                showToast(`Sync error: ${error.message}`, 'error');
+            }
+        }
+
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

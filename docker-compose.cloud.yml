@@ -1,0 +1,101 @@
+version: '3.8'
+
+# Docker Compose for Cloud Database Setup
+# Use this when connecting to Neon/Supabase/Railway PostgreSQL
+
+services:
+  # Auth Service
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    container_name: altrion-auth-service
+    ports:
+      - "8001:8001"
+    environment:
+      - ENV=${ENV:-local}
+      - DEBUG=false
+      - DATABASE_URL=${DATABASE_URL_AUTH}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - JWT_ACCESS_TTL_MIN=15
+      - JWT_REFRESH_TTL_DAYS=30
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://localhost:8080}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # Integration Service
+  integration-service:
+    build:
+      context: .
+      dockerfile: services/integration-service/Dockerfile
+    container_name: altrion-integration-service
+    ports:
+      - "8002:8002"
+    environment:
+      - ENV=${ENV:-local}
+      - DEBUG=false
+      - DATABASE_URL=${DATABASE_URL_INTEGRATION}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - GEMINI_CLIENT_ID=${GEMINI_CLIENT_ID}
+      - GEMINI_CLIENT_SECRET=${GEMINI_CLIENT_SECRET}
+      - GEMINI_REDIRECT_URI=${GEMINI_REDIRECT_URI:-http://localhost:8002/v1/integrations/gemini/callback}
+      - GEMINI_SCOPES=${GEMINI_SCOPES:-balances:read,history:read}
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://localhost:8080}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # Portfolio Service
+  portfolio-service:
+    build:
+      context: .
+      dockerfile: services/portfolio-service/Dockerfile
+    container_name: altrion-portfolio-service
+    ports:
+      - "8003:8003"
+    environment:
+      - ENV=${ENV:-local}
+      - DEBUG=false
+      - DATABASE_URL=${DATABASE_URL_PORTFOLIO}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://localhost:8080}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    container_name: altrion-api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=${ENV:-local}
+      - DEBUG=false
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - INTEGRATION_SERVICE_URL=http://integration-service:8002
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - JWT_SECRET=${JWT_SECRET}
+      - RATE_LIMIT_PER_MIN=${RATE_LIMIT_PER_MIN:-60}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://localhost:8080}
+    depends_on:
+      - auth-service
+      - integration-service
+      - portfolio-service
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+networks:
+  altrion-network:
+    driver: bridge

@@ -1,0 +1,3173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoCredit - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page 3 specific styles */
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--surface-light);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-brand-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-brand span {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-email {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        /* Button Group with Dropdown */
+        .btn-group {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .btn-group .btn:first-child {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .btn-group-toggle {
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            padding: 0.5rem 0.4rem !important;
+            border-left: 1px solid rgba(255,255,255,0.2) !important;
+        }
+
+        .btn-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 4px;
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 0.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 100;
+            min-width: 180px;
+            overflow: hidden;
+        }
+
+        .btn-dropdown.open {
+            display: block;
+        }
+
+        .btn-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 0.6rem 1rem;
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            font-size: 0.85rem;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-dropdown button:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Portfolio Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--surface-light);
+        }
+
+        .summary-card h3 {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .summary-card .sub-value {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Holdings Section */
+        .holdings-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .holdings-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .holdings-table th,
+        .holdings-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--surface-light);
+        }
+
+        .holdings-table th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            background: var(--background);
+        }
+
+        .holdings-table tbody tr:hover {
+            background: var(--surface-light);
+        }
+
+        .asset-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .asset-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .asset-name {
+            font-weight: 600;
+        }
+
+        .asset-symbol {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .value-positive {
+            color: var(--success);
+        }
+
+        .value-negative {
+            color: var(--error);
+        }
+
+        /* Provider Section Styles */
+        .provider-section {
+            background: var(--background);
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--surface-light);
+            overflow: hidden;
+        }
+
+        .provider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--surface-light);
+            border-bottom: 1px solid var(--surface-light);
+        }
+
+        .provider-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .provider-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .provider-logo.gemini {
+            background: linear-gradient(135deg, #00DCFA, #00C4E4);
+            color: white;
+        }
+
+        .provider-logo.coinbase {
+            background: #0052FF;
+            color: white;
+        }
+
+        .provider-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .provider-asset-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .provider-subtotal {
+            text-align: right;
+        }
+
+        .provider-subtotal-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .provider-subtotal-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .provider-holdings {
+            padding: 0;
+        }
+
+        .provider-holdings .holdings-table {
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .provider-holdings .holdings-table thead th {
+            background: var(--surface);
+        }
+
+        /* Combined Holdings Summary */
+        .combined-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-radius: 0.75rem;
+            border: 1px solid var(--primary);
+        }
+
+        .combined-stat {
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .combined-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .combined-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .combined-stat-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Transactions Section */
+        .transactions-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Exchange Data Section */
+        .exchange-data-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exchange-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--surface-light);
+            padding-bottom: 1rem;
+        }
+
+        .exchange-tab {
+            padding: 0.75rem 1.25rem;
+            background: var(--background);
+            border: 1px solid var(--surface-light);
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .exchange-tab:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .exchange-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .tab-icon {
+            font-size: 1rem;
+        }
+
+        .exchange-content {
+            display: none;
+        }
+
+        .exchange-content.active {
+            display: block;
+        }
+
+        /* Data Cards Grid */
+        .data-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .data-card {
+            background: var(--background);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            border: 1px solid var(--surface-light);
+        }
+
+        .data-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .data-card-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .data-card-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .data-card-badge.buy {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .data-card-badge.sell {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        .data-card-badge.deposit {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .data-card-badge.withdrawal {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        .data-card-badge.pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .data-card-badge.complete {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .data-card-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            padding: 0.35rem 0;
+            border-bottom: 1px solid var(--surface-light);
+        }
+
+        .data-card-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-card-label {
+            color: var(--text-secondary);
+        }
+
+        .data-card-value {
+            font-weight: 500;
+            font-family: monospace;
+        }
+
+        .data-card-value.positive {
+            color: var(--success);
+        }
+
+        .data-card-value.negative {
+            color: var(--error);
+        }
+
+        /* Volume Stats */
+        .volume-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .volume-stat-card {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+            border: 1px solid var(--surface-light);
+        }
+
+        .volume-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .volume-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .volume-stat-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Empty State for Exchange Data */
+        .exchange-empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .exchange-empty-state svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .tx-type {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tx-type.buy {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .tx-type.sell {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        /* Raw JSON Section */
+        .raw-json-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .json-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .json-tab {
+            padding: 0.5rem 1rem;
+            background: var(--background);
+            border: 1px solid var(--surface-light);
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .json-tab:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .json-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .json-display {
+            background: #0d1117;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .json-display pre {
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: #e6edf3;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin: 0;
+        }
+
+        .json-key { color: #7ee787; }
+        .json-string { color: #a5d6ff; }
+        .json-number { color: #79c0ff; }
+        .json-boolean { color: #ff7b72; }
+        .json-null { color: #ffa657; }
+
+        .console-section {
+            margin-top: 1rem;
+            background: #1e1e1e;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .console-entry {
+            font-family: monospace;
+            font-size: 0.75rem;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .console-entry.info { color: #58a6ff; }
+        .console-entry.success { color: #7ee787; }
+        .console-entry.error { color: #ff7b72; }
+        .console-entry.warn { color: #ffa657; }
+
+        /* Loading State */
+        .loading-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--surface-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .empty-state a:hover {
+            text-decoration: underline;
+        }
+
+        /* Step Navigation */
+        .nav-step {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-step.completed {
+            color: var(--success);
+        }
+
+        .nav-step.completed::before {
+            content: '✓';
+            font-weight: bold;
+        }
+
+        .nav-step.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .holdings-table {
+                font-size: 0.875rem;
+            }
+
+            .holdings-table th,
+            .holdings-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="theme-page theme-dashboard theme-portfolio">
+    <div class="page-container">
+        <!-- Navigation Header -->
+        <header class="nav-header">
+            <div class="nav-brand">
+                <div class="nav-brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span>CRYPTOCREDIT</span>
+            </div>
+
+            <nav class="nav-menu">
+                <span class="nav-step completed">1. Login</span>
+                <span class="nav-step completed">2. Connect Wallet</span>
+                <span class="nav-step active">3. Portfolio</span>
+            </nav>
+
+            <div class="nav-user">
+                <span class="user-email" id="user-email">Loading...</span>
+                <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <a href="integrations.html" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Integrations
+            </a>
+
+            <div class="page-header dashboard-hero">
+                <div class="dashboard-hero-copy">
+                    <span class="glance-label">Portfolio Tracker</span>
+                    <h1>Your complete crypto visibility dashboard</h1>
+                    <p>Your aggregated holdings, transactions, and exchange details in a cleaner tracker built for fast scanning and confident follow-up actions.</p>
+                    <div class="hero-chip-row">
+                        <span class="hero-chip">Unified Holdings</span>
+                        <span class="hero-chip">Transaction History</span>
+                        <span class="hero-chip">Provider Sync Controls</span>
+                        <span class="hero-chip">Data Transparency</span>
+                    </div>
+                </div>
+                <div class="portfolio-command-deck">
+                    <div class="portfolio-command-copy">
+                        <span class="glance-label">Sync Deck</span>
+                        <h3>Refresh the board or resync just the provider you need</h3>
+                        <p>Use a quick refresh for a trust pass, then pull provider-specific data when you want tighter numbers or a fresh activity snapshot.</p>
+                    </div>
+                    <div class="portfolio-action-grid">
+                        <div class="portfolio-action-row">
+                            <button class="btn btn-outline" onclick="refreshData()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 4v6h-6"/>
+                                    <path d="M1 20v-6h6"/>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                                </svg>
+                                Refresh
+                            </button>
+                            <button class="btn btn-outline" onclick="fetchDirectFromApis()">
+                                Fetch from APIs
+                            </button>
+                        </div>
+                        <div class="portfolio-sync-grid">
+                            <div class="btn-group">
+                                <button class="btn btn-primary" onclick="syncFromGemini()">Sync Gemini</button>
+                                <button class="btn btn-primary btn-group-toggle" onclick="toggleDropdown('gemini-dropdown')" title="More options">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"/>
+                                    </svg>
+                                </button>
+                                <div class="btn-dropdown" id="gemini-dropdown">
+                                    <button onclick="disconnectGemini()">Disconnect Gemini</button>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-primary btn-provider-coinbase" onclick="syncFromCoinbase()">Sync Coinbase</button>
+                                <button class="btn btn-primary btn-group-toggle btn-provider-coinbase" onclick="toggleDropdown('coinbase-dropdown')" title="More options">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"/>
+                                    </svg>
+                                </button>
+                                <div class="btn-dropdown" id="coinbase-dropdown">
+                                    <button onclick="disconnectCoinbase()">Disconnect Coinbase</button>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-primary btn-provider-metamask" onclick="syncFromMetaMask()">Sync MetaMask</button>
+                                <button class="btn btn-primary btn-group-toggle btn-provider-metamask" onclick="toggleDropdown('metamask-dropdown')" title="More options">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"/>
+                                    </svg>
+                                </button>
+                                <div class="btn-dropdown" id="metamask-dropdown">
+                                    <button onclick="disconnectMetaMask()">Disconnect MetaMask</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-glance">
+                <div class="glance-card">
+                    <span class="glance-label">Unified View</span>
+                    <strong>All connected balances on one screen</strong>
+                    <p>Track holdings, transfers, and exchange activity without jumping between separate apps or tabs.</p>
+                </div>
+                <div class="glance-card">
+                    <span class="glance-label">Fresh Sync</span>
+                    <strong>Pull the latest provider data on demand</strong>
+                    <p>Use the action buttons above whenever you want a cleaner snapshot from APIs and wallet sources.</p>
+                </div>
+                <div class="glance-card">
+                    <span class="glance-label">Inspect</span>
+                    <strong>Keep raw JSON close at hand</strong>
+                    <p>Review structured payloads for debugging, validation, or deeper auditing when balances change.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-overview-grid">
+                <!-- Summary Cards -->
+                <div class="summary-grid" id="summary-grid">
+                <div class="summary-card summary-card-spotlight">
+                    <h3>Total Portfolio Value</h3>
+                    <div class="value" id="total-value">$0.00</div>
+                    <div class="sub-value" id="last-updated">Last updated: --</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Assets</h3>
+                    <div class="value" id="total-assets">0</div>
+                    <div class="sub-value">Different cryptocurrencies</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Connected Providers</h3>
+                    <div class="value" id="total-providers">0</div>
+                    <div class="sub-value" id="provider-list">--</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Transactions</h3>
+                    <div class="value" id="total-transactions">0</div>
+                    <div class="sub-value">All time</div>
+                </div>
+                </div>
+
+                <aside class="portfolio-rail">
+                    <div class="rail-card pulse-card">
+                        <span class="glance-label">Portfolio Pulse</span>
+                        <h3 id="pulse-status">Awaiting live provider data</h3>
+                        <p id="pulse-copy">Connect or sync a provider to turn this tracker into a full, reviewable crypto snapshot.</p>
+                        <div class="mini-stat-grid">
+                            <div class="mini-stat">
+                                <span class="mini-stat-label">Largest position</span>
+                                <strong id="largest-asset">--</strong>
+                                <small id="largest-asset-share">No concentration data yet</small>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="mini-stat-label">Recent activity</span>
+                                <strong id="activity-count">0 entries</strong>
+                                <small id="activity-window">Waiting for synced transactions</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rail-card">
+                        <span class="glance-label">Coverage</span>
+                        <h3>Sources currently in view</h3>
+                        <div class="provider-pill-row" id="active-provider-pills">
+                            <span class="provider-pill">No providers loaded</span>
+                        </div>
+                        <p id="provider-focus-copy">Once your balances load, this card highlights which provider is carrying the most visible value.</p>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="dashboard-layout portfolio-layout">
+                <div class="dashboard-primary">
+
+            <!-- Holdings Section -->
+            <div class="holdings-section" id="holdings-section">
+                <div class="section-header">
+                    <div class="section-header-stack">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                            Holdings
+                        </h2>
+                        <p class="section-subcopy">Grouped by provider so the most important positions and stale values stand out fast.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="openJsonSection('holdings')">View JSON</button>
+                </div>
+                <div id="holdings-container">
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <p>Loading holdings...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="transactions-section" id="transactions-section">
+                <div class="section-header">
+                    <div class="section-header-stack">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                            Recent Transactions
+                        </h2>
+                        <p class="section-subcopy">Keep recent buys, sells, and fee-heavy moves in one scan-friendly history panel.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="openJsonSection('transactions')">View JSON</button>
+                </div>
+                <div id="transactions-container">
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <p>Loading transactions...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exchange Data Section -->
+            <div class="exchange-data-section" id="exchange-section">
+                <div class="section-header">
+                    <div class="section-header-stack">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="20" x2="12" y2="10"/>
+                                <line x1="18" y1="20" x2="18" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="16"/>
+                            </svg>
+                            Exchange Data
+                        </h2>
+                        <p class="section-subcopy">Trades, transfers, orders, and volume stay organized in one multi-provider workspace.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline btn-sm" onclick="loadExchangeData()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6"/>
+                                <path d="M1 20v-6h6"/>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exchange Data Tabs -->
+                <div class="exchange-tabs">
+                    <button class="exchange-tab active" data-exchange-tab="trades" onclick="showExchangeTab('trades', this)">Trades</button>
+                    <button class="exchange-tab" data-exchange-tab="transfers" onclick="showExchangeTab('transfers', this)">Transfers</button>
+                    <button class="exchange-tab" data-exchange-tab="orders" onclick="showExchangeTab('orders', this)">Orders</button>
+                    <button class="exchange-tab" data-exchange-tab="volume" onclick="showExchangeTab('volume', this)">Volume</button>
+                </div>
+
+                <div id="exchange-data-container">
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <p>Loading exchange data...</p>
+                    </div>
+                </div>
+            </div>
+                </div>
+
+                <aside class="dashboard-secondary">
+                    <div class="rail-card">
+                        <span class="glance-label">Jump Links</span>
+                        <h3>Move through the dashboard</h3>
+                        <div class="quick-link-group">
+                            <a class="quick-link" href="#holdings-section">Holdings</a>
+                            <a class="quick-link" href="#transactions-section">Transactions</a>
+                            <a class="quick-link" href="#exchange-section">Exchange Data</a>
+                            <a class="quick-link" href="#json-section">Raw JSON</a>
+                        </div>
+                    </div>
+
+                    <div class="rail-card">
+                        <span class="glance-label">Top Positions</span>
+                        <h3>What is driving your visible balance</h3>
+                        <div class="allocation-list" id="allocation-list">
+                            <div class="allocation-row allocation-row-empty">
+                                <div class="allocation-row-head">
+                                    <span>Waiting for allocation data</span>
+                                    <strong>--</strong>
+                                </div>
+                                <small>Sync a provider to surface your heaviest positions.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rail-card">
+                        <span class="glance-label">Sync Focus</span>
+                        <ul class="rail-list" id="sync-focus-list">
+                            <li>Refresh any provider to update this board.</li>
+                            <li>Check the top summary cards first for a quick trust pass.</li>
+                            <li>Use raw JSON when you want to validate the exact payload.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Raw JSON Section -->
+            <div class="raw-json-section" id="json-section">
+                <div class="section-header">
+                    <div class="section-header-stack">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                            </svg>
+                            Raw JSON Data
+                        </h2>
+                        <p class="section-subcopy">Inspect the exact payload behind the polished cards whenever you need to validate a number or a sync result.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="copyJson()">Copy JSON</button>
+                </div>
+
+                <div class="json-tabs">
+                    <button class="json-tab active" data-json-tab="summary" onclick="showJsonTab('summary', this)">Summary</button>
+                    <button class="json-tab" data-json-tab="holdings" onclick="showJsonTab('holdings', this)">Holdings</button>
+                    <button class="json-tab" data-json-tab="transactions" onclick="showJsonTab('transactions', this)">Transactions</button>
+                    <button class="json-tab json-tab-oauth" data-json-tab="oauth" onclick="showJsonTab('oauth', this)">OAuth Data</button>
+                    <button class="json-tab json-tab-gemini" data-json-tab="gemini" onclick="showJsonTab('gemini', this)">Gemini API</button>
+                    <button class="json-tab json-tab-coinbase" data-json-tab="coinbase" onclick="showJsonTab('coinbase', this)">Coinbase API</button>
+                    <button class="json-tab json-tab-metamask" data-json-tab="metamask" onclick="showJsonTab('metamask', this)">MetaMask</button>
+                    <button class="json-tab" data-json-tab="all" onclick="showJsonTab('all', this)">All Data</button>
+                </div>
+
+                <div class="json-display">
+                    <pre id="json-content">// Loading data...</pre>
+                </div>
+
+                <div class="console-section">
+                    <div class="console-header">
+                        <span>Console Output</span>
+                        <button class="btn btn-outline btn-sm" onclick="clearConsole()" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">Clear</button>
+                    </div>
+                    <div id="console-log">
+                        <div class="console-entry info">[INFO] Portfolio page loaded</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Configuration
+        const AUTH_SERVICE_URL = 'http://localhost:8001';
+        const PORTFOLIO_SERVICE_URL = 'http://localhost:8003';
+        const GEMINI_API_SERVICE_URL = 'http://localhost:8004';
+        const COINBASE_API_SERVICE_URL = 'http://localhost:8005';
+        const METAMASK_SERVICE_URL = 'http://localhost:8006';
+        const INTEGRATION_SERVICE_URL = 'http://localhost:8002';
+        const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+
+        let accessToken = localStorage.getItem('accessToken');
+        let refreshToken = localStorage.getItem('refreshToken');
+
+        // Data storage for JSON display
+        let portfolioData = {
+            summary: null,
+            holdings: null,
+            transactions: null
+        };
+
+        // Direct API data storage
+        let directApiData = {
+            gemini: null,
+            coinbase: null,
+            metamask: null
+        };
+
+        // OAuth data from Integration Service
+        let oauthData = null;
+        let oauthAccountId = null;
+
+        let currentJsonTab = 'summary';
+
+        // Check auth on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (isPreviewMode) {
+                loadPortfolioPreview();
+                return;
+            }
+            if (!accessToken) {
+                window.location.href = 'login.html';
+                return;
+            }
+            loadUserInfo();
+            loadAllData();
+        });
+
+        // Auth fetch wrapper
+        async function authFetch(url, options = {}) {
+            options.headers = {
+                ...options.headers,
+                'Authorization': `Bearer ${accessToken}`
+            };
+
+            let response = await fetch(url, options);
+
+            if (response.status === 401) {
+                const refreshed = await refreshAccessToken();
+                if (refreshed) {
+                    options.headers['Authorization'] = `Bearer ${accessToken}`;
+                    response = await fetch(url, options);
+                } else {
+                    handleLogout();
+                    throw new Error('Session expired');
+                }
+            }
+
+            return response;
+        }
+
+        async function refreshAccessToken() {
+            try {
+                const response = await fetch(`${AUTH_SERVICE_URL}/v1/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ refresh_token: refreshToken })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    accessToken = data.access_token;
+                    localStorage.setItem('accessToken', accessToken);
+                    if (data.refresh_token) {
+                        refreshToken = data.refresh_token;
+                        localStorage.setItem('refreshToken', refreshToken);
+                    }
+                    return true;
+                }
+            } catch (error) {
+                logToConsole(`Token refresh failed: ${error.message}`, 'error');
+            }
+            return false;
+        }
+
+        function loadUserInfo() {
+            const email = localStorage.getItem('userEmail');
+            document.getElementById('user-email').textContent = email || 'User';
+        }
+
+        function getProviderDisplayName(provider) {
+            const normalized = normalizeProvider(provider);
+            const names = {
+                gemini: 'Gemini',
+                coinbase: 'Coinbase',
+                metamask: 'MetaMask',
+                binance: 'Binance'
+            };
+            return names[normalized] || provider || 'Unknown';
+        }
+
+        function getProviderPillClass(provider) {
+            const normalized = normalizeProvider(provider);
+            return normalized ? `provider-pill-${normalized}` : '';
+        }
+
+        function normalizeProvider(provider) {
+            return (provider || '')
+                .toLowerCase()
+                .replace(/\s*\(.*?\)\s*/g, '')
+                .trim();
+        }
+
+        function handleLogout() {
+            // End chat session on backend before clearing tokens
+            if (typeof endChatSession === 'function') endChatSession();
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Console logging
+        function logToConsole(message, type = 'info') {
+            const consoleEl = document.getElementById('console-log');
+            const entry = document.createElement('div');
+            entry.className = `console-entry ${type}`;
+            entry.textContent = `[${type.toUpperCase()}] ${new Date().toLocaleTimeString()} - ${message}`;
+            consoleEl.appendChild(entry);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+
+            // Also log to browser console
+            console.log(`[CC ${type.toUpperCase()}]`, message);
+        }
+
+        function clearConsole() {
+            document.getElementById('console-log').innerHTML = '<div class="console-entry info">[INFO] Console cleared</div>';
+        }
+
+        // Load all portfolio data
+        async function loadAllData() {
+            logToConsole('Loading portfolio data...');
+
+            // First load OAuth data (primary source)
+            await loadOAuthData();
+
+            // Then try portfolio service (may not be running)
+            await Promise.all([
+                loadSummary(),
+                loadHoldings(),
+                loadTransactions()
+            ]);
+
+            // Load exchange data (trades/transfers/orders/volume) - uses OAuth fallback
+            await loadExchangeData();
+
+            updatePortfolioInsights();
+            updateJsonDisplay();
+            logToConsole('All data loaded', 'success');
+        }
+
+        async function refreshData() {
+            if (isPreviewMode) {
+                loadPortfolioPreview();
+                showToast('Preview data refreshed!', 'success');
+                return;
+            }
+            showToast('Refreshing data...', 'success');
+            await loadAllData();
+            showToast('Data refreshed!', 'success');
+        }
+
+        function loadPortfolioPreview() {
+            const previewTimestamp = '2026-05-29T18:42:00-07:00';
+            const previewHoldings = [
+                { symbol: 'BTC', name: 'Bitcoin', quantity: '1.8421', available: '1.7921', usd_value: '123421.33', provider: 'gemini', source: 'preview', as_of: previewTimestamp },
+                { symbol: 'ETH', name: 'Ethereum', quantity: '14.8', available: '14.8', usd_value: '46192.40', provider: 'coinbase', source: 'preview', as_of: previewTimestamp },
+                { symbol: 'USDC', name: 'USD Coin', quantity: '6375', available: '6375', usd_value: '6375.00', provider: 'gemini', source: 'preview', as_of: previewTimestamp },
+                { symbol: 'SOL', name: 'Solana', quantity: '256.2', available: '256.2', usd_value: '4381.02', provider: 'coinbase', source: 'preview', as_of: previewTimestamp },
+                { symbol: 'LINK', name: 'Chainlink', quantity: '195', available: '195', usd_value: '3217.50', provider: 'metamask', source: 'preview', as_of: previewTimestamp },
+                { symbol: 'AVAX', name: 'Avalanche', quantity: '81', available: '81', usd_value: '3023.73', provider: 'metamask', source: 'preview', as_of: previewTimestamp },
+                { symbol: 'ARB', name: 'Arbitrum', quantity: '1800', available: '1800', usd_value: '1836.00', provider: 'metamask', source: 'preview', as_of: previewTimestamp }
+            ];
+            const totalPreviewUsd = previewHoldings.reduce((sum, holding) => sum + (parseFloat(holding.usd_value) || 0), 0);
+            const previewTransactions = [
+                { tx_time: '2026-05-29T17:48:00-07:00', side: 'buy', symbol: 'BTC', quantity: '0.18', price: '66820', fee: '18.72', currency: 'USD', provider: 'Gemini', source: 'preview' },
+                { tx_time: '2026-05-28T14:12:00-07:00', side: 'buy', symbol: 'ETH', quantity: '2.4', price: '3121.50', fee: '11.40', currency: 'USD', provider: 'Coinbase', source: 'preview' },
+                { tx_time: '2026-05-27T11:03:00-07:00', side: 'sell', symbol: 'SOL', quantity: '24', price: '171.10', fee: '4.25', currency: 'USD', provider: 'Coinbase', source: 'preview' },
+                { tx_time: '2026-05-26T09:44:00-07:00', side: 'buy', symbol: 'LINK', quantity: '60', price: '16.45', fee: '2.10', currency: 'USD', provider: 'MetaMask', source: 'preview' },
+                { tx_time: '2026-05-24T18:31:00-07:00', side: 'buy', symbol: 'AVAX', quantity: '20', price: '36.62', fee: '1.80', currency: 'USD', provider: 'MetaMask', source: 'preview' },
+                { tx_time: '2026-05-22T16:10:00-07:00', side: 'sell', symbol: 'ETH', quantity: '0.85', price: '3274.80', fee: '7.45', currency: 'USD', provider: 'Gemini', source: 'preview' }
+            ];
+            const previewSummary = {
+                source: 'preview',
+                total_value_usd: totalPreviewUsd,
+                holdings_count: previewHoldings.length,
+                providers: ['gemini', 'coinbase', 'metamask'],
+                trades_count: previewTransactions.length,
+                last_updated: previewTimestamp
+            };
+
+            oauthData = {
+                account_info: {
+                    account_name: 'Primary Gemini Vault',
+                    account_type: 'individual',
+                    status: 'connected',
+                    region: 'US',
+                    tier: 'Active Trader'
+                },
+                balances: [
+                    { currency: 'BTC', amount: '1.8421', available: '1.7921', amountNotional: '123421.33', availableNotional: '120070.41' },
+                    { currency: 'USDC', amount: '6375', available: '6375', amountNotional: '6375.00', availableNotional: '6375.00' }
+                ],
+                trades: [
+                    { timestamp: 1780102080, symbol: 'btcusd', type: 'Buy', amount: '0.18', price: '66820', fee_amount: '18.72', fee_currency: 'USD' },
+                    { timestamp: 1779917400, symbol: 'ethusd', type: 'Sell', amount: '0.85', price: '3274.80', fee_amount: '7.45', fee_currency: 'USD' }
+                ],
+                transfers: [
+                    { timestampms: 1779732600000, type: 'Deposit', currency: 'USDC', amount: '4500', status: 'Complete' }
+                ],
+                orders: [
+                    { order_id: 'GM-2048', symbol: 'ethusd', side: 'buy', type: 'limit', price: '3095', original_amount: '2', executed_amount: '0.8', is_live: true }
+                ],
+                payment_methods: [
+                    { type: 'bank', bankName: 'Chase', last4: '4402', status: 'Active', verified: true }
+                ]
+            };
+
+            directApiData = {
+                gemini: {
+                    balances: { balances: oauthData.balances },
+                    trades: {
+                        trades: [
+                            { symbol: 'btcusd', type: 'buy', amount: '0.18', price: '66820', fee_amount: '18.72', timestamp: '2026-05-29T17:48:00-07:00' },
+                            { symbol: 'ethusd', type: 'sell', amount: '0.85', price: '3274.80', fee_amount: '7.45', timestamp: '2026-05-22T16:10:00-07:00' }
+                        ]
+                    },
+                    transfers: {
+                        transfers: [
+                            { type: 'deposit', currency: 'USDC', amount: '4500', status: 'complete', timestampms: 1779732600000 }
+                        ]
+                    },
+                    orders: {
+                        orders: [
+                            { symbol: 'ethusd', side: 'buy', type: 'limit', price: '3095', original_amount: '2', executed_amount: '0.8', is_live: true }
+                        ]
+                    },
+                    volume: {
+                        volume: [
+                            { symbol: 'btcusd', notional_volume: '143200', total_volume_fee: '142.50', maker_fee_bps: 8, taker_fee_bps: 18 },
+                            { symbol: 'ethusd', notional_volume: '68640', total_volume_fee: '79.10', maker_fee_bps: 8, taker_fee_bps: 18 }
+                        ]
+                    },
+                    fetchedAt: previewTimestamp
+                },
+                coinbase: {
+                    accounts: {
+                        accounts: [
+                            { currency: 'ETH', balance: '14.8', available_balance: '14.8' },
+                            { currency: 'SOL', balance: '256.2', available_balance: '256.2' }
+                        ]
+                    },
+                    transactions: {
+                        transactions: [
+                            { type: 'deposit', currency: 'USD', amount: '12000', status: 'complete', created_at: '2026-05-20T10:12:00-07:00', transaction_hash: '0xcoinbasedeposit1234567890' }
+                        ]
+                    },
+                    trades: {
+                        trades: [
+                            { product_id: 'ETH-USD', side: 'buy', size: '2.4', price: '3121.50', fee: '11.40', created_at: '2026-05-28T14:12:00-07:00' },
+                            { product_id: 'SOL-USD', side: 'sell', size: '24', price: '171.10', fee: '4.25', created_at: '2026-05-27T11:03:00-07:00' }
+                        ]
+                    },
+                    orders: {
+                        orders: [
+                            { product_id: 'SOL-USD', side: 'sell', order_type: 'limit', price: '178.00', size: '20', filled_size: '0', status: 'open' }
+                        ]
+                    },
+                    fetchedAt: previewTimestamp
+                },
+                metamask: {
+                    wallets: {
+                        wallets: [
+                            { wallet_address: '0x8D4fA6C2dD32B39A4CEbaD3a95C1cD8718EF2d91', status: 'active', chain_ids: [1, 137, 8453] }
+                        ]
+                    },
+                    balances: {
+                        balances: [
+                            { chain: 'Ethereum', symbol: 'LINK', name: 'Chainlink', quantity: '195' },
+                            { chain: 'Avalanche', symbol: 'AVAX', name: 'Avalanche', quantity: '81' },
+                            { chain: 'Arbitrum', symbol: 'ARB', name: 'Arbitrum', quantity: '1800' }
+                        ],
+                        total_chains: 3
+                    },
+                    transactions: {
+                        transactions: [
+                            { chain: 'Ethereum', side: 'receive', value: '60', symbol: 'LINK', tx_hash: '0x6dfb9e32a7d1c4e5383a40a1ab4d55311a5603f62fabcde1234567890fedcba', timestamp: '2026-05-26T09:44:00-07:00' },
+                            { chain: 'Avalanche', side: 'send', value: '20', symbol: 'AVAX', tx_hash: '0x4bd2819282ace0a91b3911aa2c5b084d991ef0cd1234567890abcdef111122', timestamp: '2026-05-24T18:31:00-07:00' }
+                        ],
+                        total: 2
+                    },
+                    chains: {
+                        chains: [
+                            { name: 'Ethereum', chain_id: 1, native_symbol: 'ETH' },
+                            { name: 'Polygon', chain_id: 137, native_symbol: 'MATIC' },
+                            { name: 'Base', chain_id: 8453, native_symbol: 'ETH' }
+                        ]
+                    },
+                    fetchedAt: previewTimestamp
+                }
+            };
+
+            portfolioData = {
+                summary: previewSummary,
+                holdings: { holdings: previewHoldings, total_usd_value: totalPreviewUsd, source: 'preview' },
+                transactions: { transactions: previewTransactions, total: previewTransactions.length, source: 'preview' }
+            };
+
+            exchangeData = {
+                trades: {
+                    gemini: directApiData.gemini.trades.trades,
+                    coinbase: directApiData.coinbase.trades.trades
+                },
+                transfers: {
+                    gemini: directApiData.gemini.transfers.transfers,
+                    coinbase: directApiData.coinbase.transactions.transactions
+                },
+                orders: {
+                    gemini: directApiData.gemini.orders.orders,
+                    coinbase: directApiData.coinbase.orders.orders
+                },
+                volume: {
+                    gemini: directApiData.gemini.volume,
+                    coinbase: null
+                }
+            };
+
+            document.getElementById('user-email').textContent = 'demo@cryptocredit.app';
+            document.getElementById('total-value').textContent = formatCurrency(totalPreviewUsd);
+            document.getElementById('total-assets').textContent = previewHoldings.length;
+            document.getElementById('total-providers').textContent = previewSummary.providers.length;
+            document.getElementById('provider-list').textContent = previewSummary.providers.map(getProviderDisplayName).join(', ');
+            document.getElementById('last-updated').textContent = `Last updated: ${new Date(previewTimestamp).toLocaleString()} (Preview)`;
+            document.getElementById('total-transactions').textContent = previewTransactions.length;
+
+            renderHoldings(previewHoldings, totalPreviewUsd);
+            renderTransactions(previewTransactions);
+            currentExchangeTab = 'trades';
+            renderExchangeData();
+            currentJsonTab = 'summary';
+            updatePortfolioInsights();
+            updateJsonDisplay();
+            logToConsole('Preview mode loaded with sample portfolio, provider, and exchange data.', 'success');
+        }
+
+        // =============================================
+        // OAuth Data from Integration Service (port 8002)
+        // =============================================
+
+        async function loadOAuthData() {
+            try {
+                logToConsole('[SOURCE: OAUTH] Fetching OAuth connected accounts...');
+
+                const accountsRes = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts`);
+                if (!accountsRes.ok) {
+                    logToConsole('[SOURCE: OAUTH] No OAuth accounts found', 'warn');
+                    return;
+                }
+
+                const accountsData = await accountsRes.json();
+                console.group('%c[SOURCE: OAUTH] Connected Accounts', 'color: #10B981; font-weight: bold;');
+                console.log('Raw:', accountsData);
+                console.groupEnd();
+
+                if (!accountsData.accounts || accountsData.accounts.length === 0) {
+                    logToConsole('[SOURCE: OAUTH] No OAuth accounts connected', 'info');
+                    return;
+                }
+
+                // Use first connected account
+                const account = accountsData.accounts.find(a => a.status === 'connected') || accountsData.accounts[0];
+                oauthAccountId = account.id;
+
+                logToConsole(`[SOURCE: OAUTH] Found account: ${account.provider} (${account.status})`);
+
+                // Fetch all data for this account
+                const dataRes = await authFetch(`${INTEGRATION_SERVICE_URL}/v1/integrations/accounts/${oauthAccountId}/data`);
+                if (!dataRes.ok) {
+                    logToConsole('[SOURCE: OAUTH] Failed to fetch account data', 'error');
+                    return;
+                }
+
+                oauthData = await dataRes.json();
+
+                // ========== DETAILED OAUTH RAW DATA CONSOLE LOGGING ==========
+                console.group('%c[SOURCE: OAUTH] Complete Gemini OAuth Portfolio Data', 'color: #10B981; font-weight: bold; font-size: 14px;');
+                console.log('%cData fetched via OAuth 2.0 (Integration Service :8002)', 'color: #10B981;');
+                console.log('%cScopes: account:read, balances:read, history:read, orders:read, payments:read', 'color: #10B981;');
+
+                console.group('%c[OAUTH] Account Info (scope: account:read)', 'color: #60A5FA; font-weight: bold;');
+                console.log('Raw data:', oauthData.account_info);
+                console.groupEnd();
+
+                console.group('%c[OAUTH] Balances (scope: balances:read)', 'color: #60A5FA; font-weight: bold;');
+                console.log(`Count: ${oauthData.balances?.length || 0}`);
+                console.log('Raw data:', oauthData.balances);
+                console.groupEnd();
+
+                console.group('%c[OAUTH] Trade History (scope: history:read)', 'color: #60A5FA; font-weight: bold;');
+                console.log(`Count: ${oauthData.trades?.length || 0}`);
+                console.log('Raw data:', oauthData.trades);
+                console.groupEnd();
+
+                console.group('%c[OAUTH] Transfers (scope: history:read)', 'color: #60A5FA; font-weight: bold;');
+                console.log(`Count: ${oauthData.transfers?.length || 0}`);
+                console.log('Raw data:', oauthData.transfers);
+                console.groupEnd();
+
+                console.group('%c[OAUTH] Active Orders (scope: orders:read)', 'color: #60A5FA; font-weight: bold;');
+                console.log(`Count: ${oauthData.orders?.length || 0}`);
+                console.log('Raw data:', oauthData.orders);
+                console.groupEnd();
+
+                console.group('%c[OAUTH] Payment Methods (scope: payments:read)', 'color: #60A5FA; font-weight: bold;');
+                console.log(`Count: ${oauthData.payment_methods?.length || 0}`);
+                console.log('Raw data:', oauthData.payment_methods);
+                console.groupEnd();
+
+                console.groupEnd();
+                // ========== END OAUTH LOGGING ==========
+
+                logToConsole(`[SOURCE: OAUTH] Loaded: ${oauthData.balances?.length || 0} balances, ${oauthData.trades?.length || 0} trades, ${oauthData.transfers?.length || 0} transfers, ${oauthData.orders?.length || 0} orders, ${oauthData.payment_methods?.length || 0} payment methods`, 'success');
+
+            } catch (error) {
+                logToConsole(`[SOURCE: OAUTH] Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Load Portfolio Summary
+        async function loadSummary() {
+            try {
+                logToConsole('Fetching portfolio summary...');
+                const response = await authFetch(`${PORTFOLIO_SERVICE_URL}/v1/portfolio/summary`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    portfolioData.summary = data;
+
+                    console.log('=== PORTFOLIO SUMMARY RAW RESPONSE ===');
+                    console.log(JSON.stringify(data, null, 2));
+
+                    const totalValue = parseFloat(data.total_value_usd) || 0;
+                    document.getElementById('total-value').textContent = formatCurrency(totalValue);
+                    document.getElementById('total-assets').textContent = data.holdings_count || 0;
+                    document.getElementById('total-providers').textContent = data.providers?.length || 0;
+                    document.getElementById('provider-list').textContent = data.providers?.join(', ') || 'None';
+
+                    if (data.last_updated) {
+                        document.getElementById('last-updated').textContent = `Last updated: ${new Date(data.last_updated).toLocaleString()}`;
+                    }
+
+                    logToConsole(`Summary loaded: $${totalValue.toFixed(2)} total value`, 'success');
+                    return; // Portfolio service worked, no need for fallback
+                }
+            } catch (error) {
+                logToConsole(`Portfolio service unavailable: ${error.message}`, 'warn');
+            }
+
+            // Fallback: Build summary from OAuth data
+            if (oauthData && oauthData.balances) {
+                logToConsole('[SOURCE: OAUTH] Using OAuth data for summary...', 'info');
+                const nonZeroBalances = oauthData.balances.filter(b => parseFloat(b.amount || 0) > 0);
+                const totalValue = nonZeroBalances.reduce((sum, b) => sum + parseFloat(b.amountNotional || 0), 0);
+
+                const summaryData = {
+                    source: 'oauth',
+                    total_value_usd: totalValue,
+                    holdings_count: nonZeroBalances.length,
+                    providers: ['gemini (OAuth)'],
+                    trades_count: oauthData.trades?.length || 0,
+                    last_updated: new Date().toISOString()
+                };
+                portfolioData.summary = summaryData;
+
+                document.getElementById('total-value').textContent = formatCurrency(totalValue);
+                document.getElementById('total-assets').textContent = nonZeroBalances.length;
+                document.getElementById('total-providers').textContent = '1';
+                document.getElementById('provider-list').textContent = 'Gemini (OAuth)';
+                document.getElementById('last-updated').textContent = `Last updated: ${new Date().toLocaleString()} (OAuth)`;
+                document.getElementById('total-transactions').textContent = oauthData.trades?.length || 0;
+
+                logToConsole(`[SOURCE: OAUTH] Summary: ${formatCurrency(totalValue)}, ${nonZeroBalances.length} assets`, 'success');
+            }
+        }
+
+        // Load Holdings
+        async function loadHoldings() {
+            const container = document.getElementById('holdings-container');
+
+            try {
+                logToConsole('Fetching holdings...');
+                const response = await authFetch(`${PORTFOLIO_SERVICE_URL}/v1/portfolio/holdings`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    portfolioData.holdings = data;
+
+                    console.log('=== HOLDINGS RAW RESPONSE ===');
+                    console.log(JSON.stringify(data, null, 2));
+
+                    if (data.holdings && data.holdings.length > 0) {
+                        renderHoldings(data.holdings, data.total_usd_value);
+                        logToConsole(`Loaded ${data.holdings.length} holdings`, 'success');
+                        return;
+                    }
+                }
+            } catch (error) {
+                logToConsole(`Portfolio service unavailable: ${error.message}`, 'warn');
+            }
+
+            // Fallback: Build holdings from OAuth balances
+            if (oauthData && oauthData.balances && oauthData.balances.length > 0) {
+                logToConsole('[SOURCE: OAUTH] Using OAuth balances for holdings...', 'info');
+                const nonZeroBalances = oauthData.balances.filter(b => parseFloat(b.amount || 0) > 0);
+
+                if (nonZeroBalances.length === 0) {
+                    container.innerHTML = `<div class="empty-state"><h3>No Non-Zero Holdings</h3><p>All your Gemini balances are zero.</p></div>`;
+                    return;
+                }
+
+                // Convert OAuth balances to holdings format
+                const holdings = nonZeroBalances.map(b => {
+                    const usdVal = parseFloat(b.amountNotional || 0);
+                    const availNotional = parseFloat(b.availableNotional || 0);
+                    return {
+                        symbol: (b.currency || '').toUpperCase(),
+                        name: (b.currency || '').toUpperCase(),
+                        quantity: b.amount || '0',
+                        available: b.available || '0',
+                        usd_value: usdVal > 0 ? usdVal.toFixed(2) : (b.currency === 'USD' ? b.amount : '0'),
+                        provider: 'gemini',
+                        source: 'oauth',
+                        as_of: new Date().toISOString()
+                    };
+                });
+
+                const totalUsd = holdings.reduce((sum, h) => sum + parseFloat(h.usd_value || 0), 0);
+                portfolioData.holdings = { holdings, total_usd_value: totalUsd, source: 'oauth' };
+
+                renderHoldings(holdings, totalUsd);
+                logToConsole(`[SOURCE: OAUTH] Loaded ${holdings.length} holdings from OAuth`, 'success');
+            } else {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Holdings Found</h3>
+                        <p>Connect a wallet via OAuth and sync your data to see your holdings.</p>
+                        <p><a href="integrations.html">Go to Integrations</a></p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderHoldings(holdings, totalUsd) {
+            const container = document.getElementById('holdings-container');
+
+            // Group holdings by provider
+            const groupedByProvider = holdings.reduce((acc, h) => {
+                const provider = h.provider || 'unknown';
+                if (!acc[provider]) {
+                    acc[provider] = [];
+                }
+                acc[provider].push(h);
+                return acc;
+            }, {});
+
+            // Calculate subtotals and combined totals
+            const providerStats = {};
+            let totalAssets = 0;
+            let totalValueUsd = 0;
+
+            for (const [provider, providerHoldings] of Object.entries(groupedByProvider)) {
+                const subtotal = providerHoldings.reduce((sum, h) => {
+                    const val = parseFloat(h.usd_value) || 0;
+                    return sum + val;
+                }, 0);
+                providerStats[provider] = {
+                    holdings: providerHoldings,
+                    subtotal: subtotal,
+                    assetCount: providerHoldings.length
+                };
+                totalAssets += providerHoldings.length;
+                totalValueUsd += subtotal;
+            }
+
+            // Provider display order and branding
+            const providerConfig = {
+                gemini: { name: 'Gemini', logo: 'G', class: 'gemini' },
+                coinbase: { name: 'Coinbase', logo: 'CB', class: 'coinbase' },
+                metamask: { name: 'MetaMask', logo: 'MM', class: 'metamask' }
+            };
+
+            // Build HTML
+            let html = '';
+
+            // Combined Summary
+            html += `
+                <div class="combined-summary">
+                    <div class="combined-stat">
+                        <div class="combined-stat-label">Total Portfolio Value</div>
+                        <div class="combined-stat-value">${formatCurrency(totalValueUsd)}</div>
+                    </div>
+                    <div class="combined-stat">
+                        <div class="combined-stat-label">Total Assets</div>
+                        <div class="combined-stat-value">${totalAssets}</div>
+                        <div class="combined-stat-sub">Across ${Object.keys(groupedByProvider).length} wallet(s)</div>
+                    </div>
+                    ${Object.entries(providerStats).map(([provider, stats]) => `
+                        <div class="combined-stat">
+                            <div class="combined-stat-label">${providerConfig[provider]?.name || provider}</div>
+                            <div class="combined-stat-value">${formatCurrency(stats.subtotal)}</div>
+                            <div class="combined-stat-sub">${stats.assetCount} asset(s)</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Provider Sections
+            for (const [provider, stats] of Object.entries(providerStats)) {
+                const config = providerConfig[provider] || { name: provider, logo: provider.substring(0, 2).toUpperCase(), class: '' };
+
+                html += `
+                    <div class="provider-section">
+                        <div class="provider-header">
+                            <div class="provider-info">
+                                <div class="provider-logo ${config.class}">${config.logo}</div>
+                                <div>
+                                    <div class="provider-name">${config.name}</div>
+                                    <div class="provider-asset-count">${stats.assetCount} asset(s)</div>
+                                </div>
+                            </div>
+                            <div class="provider-subtotal">
+                                <div class="provider-subtotal-label">Subtotal</div>
+                                <div class="provider-subtotal-value">${formatCurrency(stats.subtotal)}</div>
+                            </div>
+                        </div>
+                        <div class="provider-holdings">
+                            <div class="responsive-table-shell">
+                                <table class="holdings-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Asset</th>
+                                            <th>Quantity</th>
+                                            <th>USD Value</th>
+                                            <th>Last Updated</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${stats.holdings.map(h => `
+                                            <tr>
+                                                <td data-label="Asset">
+                                                    <div class="asset-cell">
+                                                        <div class="asset-icon" style="background: ${getAssetColor(h.symbol)}">${h.symbol.substring(0, 3)}</div>
+                                                        <div>
+                                                            <div class="asset-name">${h.name || h.symbol}</div>
+                                                            <div class="asset-symbol">${h.symbol}</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td data-label="Quantity">${formatNumber(h.quantity)}</td>
+                                                <td data-label="USD Value">${h.usd_value ? formatCurrency(parseFloat(h.usd_value)) : '-'}</td>
+                                                <td data-label="Last Updated">${h.as_of ? new Date(h.as_of).toLocaleString() : '-'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Load Transactions
+        async function loadTransactions() {
+            const container = document.getElementById('transactions-container');
+
+            try {
+                logToConsole('Fetching transactions...');
+                const response = await authFetch(`${PORTFOLIO_SERVICE_URL}/v1/portfolio/transactions?limit=20`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    portfolioData.transactions = data;
+
+                    console.log('=== TRANSACTIONS RAW RESPONSE ===');
+                    console.log(JSON.stringify(data, null, 2));
+
+                    document.getElementById('total-transactions').textContent = data.total || 0;
+
+                    if (data.transactions && data.transactions.length > 0) {
+                        renderTransactions(data.transactions);
+                        logToConsole(`Loaded ${data.transactions.length} transactions (${data.total} total)`, 'success');
+                        return;
+                    }
+                }
+            } catch (error) {
+                logToConsole(`Portfolio service unavailable: ${error.message}`, 'warn');
+            }
+
+            // Fallback: Build transactions from OAuth trades
+            if (oauthData && oauthData.trades && oauthData.trades.length > 0) {
+                logToConsole('[SOURCE: OAUTH] Using OAuth trades for transactions...', 'info');
+
+                const transactions = oauthData.trades.map(t => ({
+                    tx_time: t.timestamp ? new Date(t.timestamp * 1000).toISOString() : null,
+                    side: (t.type || '').toLowerCase(),
+                    symbol: t.symbol || '',
+                    quantity: t.amount || '0',
+                    price: t.price || '0',
+                    fee: t.fee_amount || '0',
+                    currency: t.fee_currency || 'USD',
+                    provider: 'gemini (OAuth)',
+                    source: 'oauth'
+                }));
+
+                document.getElementById('total-transactions').textContent = transactions.length;
+                portfolioData.transactions = { transactions, total: transactions.length, source: 'oauth' };
+
+                renderTransactions(transactions);
+                logToConsole(`[SOURCE: OAUTH] Loaded ${transactions.length} transactions from OAuth`, 'success');
+            } else {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Transactions Found</h3>
+                        <p>Transactions will appear here after syncing via OAuth.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderTransactions(transactions) {
+            const container = document.getElementById('transactions-container');
+
+            container.innerHTML = `
+                <div class="responsive-table-shell">
+                    <table class="holdings-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Symbol</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Fee</th>
+                                <th>Provider</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${transactions.map(tx => `
+                                <tr>
+                                    <td data-label="Date">${tx.tx_time ? new Date(tx.tx_time).toLocaleString() : '-'}</td>
+                                    <td data-label="Type"><span class="tx-type ${tx.side}">${tx.side?.toUpperCase() || '-'}</span></td>
+                                    <td data-label="Symbol">${tx.symbol}</td>
+                                    <td data-label="Quantity">${tx.quantity ? formatNumber(tx.quantity) : '-'}</td>
+                                    <td data-label="Price">${tx.price ? formatCurrency(parseFloat(tx.price)) : '-'}</td>
+                                    <td data-label="Fee">${tx.fee ? `${formatNumber(tx.fee)} ${tx.currency || ''}` : '-'}</td>
+                                    <td data-label="Provider"><span class="badge badge-api">${tx.provider}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function updatePortfolioInsights() {
+            const holdings = Array.isArray(portfolioData.holdings?.holdings) ? portfolioData.holdings.holdings : [];
+            const transactions = Array.isArray(portfolioData.transactions?.transactions) ? portfolioData.transactions.transactions : [];
+            const summary = portfolioData.summary || {};
+            const totalValue = parseFloat(summary.total_value_usd) || holdings.reduce((sum, holding) => sum + (parseFloat(holding.usd_value) || 0), 0);
+            const providerTotals = holdings.reduce((acc, holding) => {
+                const provider = normalizeProvider(holding.provider) || 'unknown';
+                acc[provider] = (acc[provider] || 0) + (parseFloat(holding.usd_value) || 0);
+                return acc;
+            }, {});
+            const providers = Object.keys(providerTotals).length
+                ? Object.keys(providerTotals)
+                : (summary.providers || []).map(normalizeProvider).filter(Boolean);
+            const sortedHoldings = [...holdings].sort((left, right) => (parseFloat(right.usd_value) || 0) - (parseFloat(left.usd_value) || 0));
+            const topHolding = sortedHoldings[0] || null;
+            const topHoldingValue = parseFloat(topHolding?.usd_value) || 0;
+            const topHoldingShare = totalValue > 0 ? (topHoldingValue / totalValue) * 100 : 0;
+            const topProvider = Object.entries(providerTotals).sort((left, right) => right[1] - left[1])[0];
+            const latestTransaction = [...transactions]
+                .filter(tx => tx.tx_time)
+                .sort((left, right) => new Date(right.tx_time) - new Date(left.tx_time))[0];
+
+            const pulseStatus = document.getElementById('pulse-status');
+            const pulseCopy = document.getElementById('pulse-copy');
+            const largestAsset = document.getElementById('largest-asset');
+            const largestAssetShare = document.getElementById('largest-asset-share');
+            const activityCount = document.getElementById('activity-count');
+            const activityWindow = document.getElementById('activity-window');
+            const providerPills = document.getElementById('active-provider-pills');
+            const providerFocusCopy = document.getElementById('provider-focus-copy');
+            const allocationList = document.getElementById('allocation-list');
+            const syncFocusList = document.getElementById('sync-focus-list');
+
+            if (pulseStatus) {
+                if (providers.length >= 3 && holdings.length >= 5) {
+                    pulseStatus.textContent = 'Tracker looks healthy and complete';
+                    pulseCopy.textContent = 'Multiple providers are contributing visible balances, which makes this dashboard much easier to trust at a glance.';
+                } else if (providers.length > 0) {
+                    pulseStatus.textContent = 'Tracker is partially connected';
+                    pulseCopy.textContent = 'You already have meaningful portfolio visibility. Adding or refreshing more sources will round out the picture.';
+                } else {
+                    pulseStatus.textContent = 'Awaiting live provider data';
+                    pulseCopy.textContent = 'Connect or sync a provider to turn this tracker into a full, reviewable crypto snapshot.';
+                }
+            }
+
+            if (largestAsset) {
+                largestAsset.textContent = topHolding ? `${topHolding.symbol} ${formatCurrency(topHoldingValue)}` : '--';
+            }
+
+            if (largestAssetShare) {
+                largestAssetShare.textContent = topHolding
+                    ? `${topHoldingShare.toFixed(1)}% of visible holdings`
+                    : 'No concentration data yet';
+            }
+
+            if (activityCount) {
+                activityCount.textContent = `${transactions.length} entries`;
+            }
+
+            if (activityWindow) {
+                activityWindow.textContent = latestTransaction
+                    ? `Latest move ${new Date(latestTransaction.tx_time).toLocaleString()}`
+                    : 'Waiting for synced transactions';
+            }
+
+            if (providerPills) {
+                providerPills.innerHTML = providers.length
+                    ? providers.map(provider => `
+                        <span class="provider-pill ${getProviderPillClass(provider)}">${getProviderDisplayName(provider)}</span>
+                    `).join('')
+                    : '<span class="provider-pill">No providers loaded</span>';
+            }
+
+            if (providerFocusCopy) {
+                if (topProvider && totalValue > 0) {
+                    const providerShare = (topProvider[1] / totalValue) * 100;
+                    providerFocusCopy.textContent = `${getProviderDisplayName(topProvider[0])} is currently carrying ${providerShare.toFixed(1)}% of the visible portfolio value.`;
+                } else {
+                    providerFocusCopy.textContent = 'Once your balances load, this card highlights which provider is carrying the most visible value.';
+                }
+            }
+
+            if (allocationList) {
+                if (!sortedHoldings.length || totalValue <= 0) {
+                    allocationList.innerHTML = `
+                        <div class="allocation-row allocation-row-empty">
+                            <div class="allocation-row-head">
+                                <span>Waiting for allocation data</span>
+                                <strong>--</strong>
+                            </div>
+                            <small>Sync a provider to surface your heaviest positions.</small>
+                        </div>
+                    `;
+                } else {
+                    allocationList.innerHTML = sortedHoldings.slice(0, 3).map(holding => {
+                        const value = parseFloat(holding.usd_value) || 0;
+                        const share = (value / totalValue) * 100;
+                        return `
+                            <div class="allocation-row">
+                                <div class="allocation-row-head">
+                                    <span>${holding.symbol}</span>
+                                    <strong>${share.toFixed(1)}%</strong>
+                                </div>
+                                <div class="allocation-bar">
+                                    <span style="width: ${Math.max(share, 8).toFixed(1)}%; background: ${getAssetColor(holding.symbol)};"></span>
+                                </div>
+                                <small>${formatCurrency(value)}</small>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (syncFocusList) {
+                const syncItems = [];
+                if (topHolding) {
+                    syncItems.push(`Largest visible position is ${topHolding.symbol}, so it is the fastest place to spot allocation drift.`);
+                } else {
+                    syncItems.push('Refresh any provider to update this board.');
+                }
+                if (providers.length) {
+                    syncItems.push(`Active coverage is coming from ${providers.map(getProviderDisplayName).join(', ')}.`);
+                } else {
+                    syncItems.push('Check the top summary cards first for a quick trust pass.');
+                }
+                if (summary.last_updated) {
+                    syncItems.push(`Snapshot timestamp: ${new Date(summary.last_updated).toLocaleString()}. Use raw JSON when you need exact payload detail.`);
+                } else {
+                    syncItems.push('Use raw JSON when you want to validate the exact payload.');
+                }
+                syncFocusList.innerHTML = syncItems.map(item => `<li>${item}</li>`).join('');
+            }
+        }
+
+        // Sync from Gemini
+        async function syncFromGemini() {
+            showToast('Syncing from Gemini...', 'success');
+            logToConsole('Starting Gemini sync...');
+
+            try {
+                const response = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/sync`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                // Log raw response
+                console.log('=== GEMINI SYNC RAW RESPONSE ===');
+                console.log(JSON.stringify(data, null, 2));
+
+                if (response.ok) {
+                    logToConsole(`Synced ${data.holdings_synced} holdings, ${data.transactions_synced} transactions`, 'success');
+                    showToast(`Synced ${data.holdings_synced} holdings!`, 'success');
+
+                    // Reload data
+                    await loadAllData();
+                } else {
+                    throw new Error(data.detail || 'Sync failed');
+                }
+            } catch (error) {
+                logToConsole(`Sync failed: ${error.message}`, 'error');
+                showToast('Sync failed - make sure Gemini is connected', 'error');
+            }
+        }
+
+        // Sync from Coinbase
+        async function syncFromCoinbase() {
+            showToast('Syncing from Coinbase...', 'success');
+            logToConsole('Starting Coinbase sync...');
+
+            try {
+                const response = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/sync`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                // Log raw response
+                console.log('=== COINBASE SYNC RAW RESPONSE ===');
+                console.log(JSON.stringify(data, null, 2));
+
+                if (response.ok) {
+                    logToConsole(`Synced ${data.holdings_synced} holdings, ${data.transactions_synced} transactions`, 'success');
+                    showToast(`Synced ${data.holdings_synced} holdings!`, 'success');
+
+                    // Reload data
+                    await loadAllData();
+                } else {
+                    throw new Error(data.detail || 'Sync failed');
+                }
+            } catch (error) {
+                logToConsole(`Sync failed: ${error.message}`, 'error');
+                showToast('Sync failed - make sure Coinbase is connected', 'error');
+            }
+        }
+
+        // Dropdown toggle
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            // Close all other dropdowns first
+            document.querySelectorAll('.btn-dropdown.open').forEach(d => {
+                if (d.id !== id) d.classList.remove('open');
+            });
+            dropdown.classList.toggle('open');
+        }
+
+        // Close dropdowns on outside click
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.btn-group')) {
+                document.querySelectorAll('.btn-dropdown.open').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        // Disconnect Gemini
+        async function disconnectGemini() {
+            document.querySelectorAll('.btn-dropdown.open').forEach(d => d.classList.remove('open'));
+            if (!confirm('Are you sure you want to disconnect Gemini? This will remove the API key and all Gemini holdings from your portfolio.')) return;
+
+            showToast('Disconnecting Gemini...', 'success');
+            logToConsole('Disconnecting Gemini...');
+
+            try {
+                // Disconnect stored API keys (if any)
+                const listRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/api-key`);
+                if (listRes.ok) {
+                    const data = await listRes.json();
+                    for (const key of (data.api_keys || [])) {
+                        if (key.status === 'active') {
+                            await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/api-key/${key.id}`, { method: 'DELETE' });
+                        }
+                    }
+                }
+
+                // Clear Gemini holdings from portfolio
+                await authFetch(`${PORTFOLIO_SERVICE_URL}/v1/portfolio/provider/gemini`, { method: 'DELETE' });
+
+                logToConsole('Gemini disconnected and holdings removed', 'success');
+                showToast('Gemini disconnected successfully', 'success');
+                await loadAllData();
+            } catch (error) {
+                logToConsole(`Disconnect failed: ${error.message}`, 'error');
+                showToast('Failed to disconnect Gemini', 'error');
+            }
+        }
+
+        // Disconnect Coinbase
+        async function disconnectCoinbase() {
+            document.querySelectorAll('.btn-dropdown.open').forEach(d => d.classList.remove('open'));
+            if (!confirm('Are you sure you want to disconnect Coinbase? This will remove the API key and all Coinbase holdings from your portfolio.')) return;
+
+            showToast('Disconnecting Coinbase...', 'success');
+            logToConsole('Disconnecting Coinbase...');
+
+            try {
+                // Disconnect stored API keys (if any)
+                const listRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/api-key`);
+                if (listRes.ok) {
+                    const data = await listRes.json();
+                    for (const key of (data.api_keys || [])) {
+                        if (key.status === 'active') {
+                            await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/api-key/${key.id}`, { method: 'DELETE' });
+                        }
+                    }
+                }
+
+                // Clear Coinbase holdings from portfolio
+                await authFetch(`${PORTFOLIO_SERVICE_URL}/v1/portfolio/provider/coinbase`, { method: 'DELETE' });
+
+                logToConsole('Coinbase disconnected and holdings removed', 'success');
+                showToast('Coinbase disconnected successfully', 'success');
+                await loadAllData();
+            } catch (error) {
+                logToConsole(`Disconnect failed: ${error.message}`, 'error');
+                showToast('Failed to disconnect Coinbase', 'error');
+            }
+        }
+
+        // Sync from MetaMask - connects wallet via browser extension if needed, then syncs
+        async function syncFromMetaMask() {
+            showToast('Syncing from MetaMask...', 'success');
+            logToConsole('Starting MetaMask sync...');
+
+            try {
+                // First try to sync directly (wallet may already be connected)
+                let response = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/sync`, {
+                    method: 'POST'
+                });
+
+                let data = await response.json();
+
+                // If no wallets connected, initiate MetaMask browser connection
+                if (!response.ok && data.detail && data.detail.includes('No connected wallets')) {
+                    logToConsole('No wallets connected - initiating MetaMask connection...', 'info');
+                    const connected = await connectMetaMaskWallet();
+                    if (!connected) return;
+
+                    // Retry sync after connecting
+                    response = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/sync`, {
+                        method: 'POST'
+                    });
+                    data = await response.json();
+                }
+
+                console.log('=== METAMASK SYNC RAW RESPONSE ===');
+                console.log(JSON.stringify(data, null, 2));
+
+                if (response.ok) {
+                    logToConsole(`Synced ${data.holdings_synced} holdings, ${data.transactions_synced} transactions`, 'success');
+                    showToast(`Synced ${data.holdings_synced} MetaMask holdings!`, 'success');
+                    await loadAllData();
+                } else {
+                    throw new Error(data.detail || 'Sync failed');
+                }
+            } catch (error) {
+                logToConsole(`MetaMask sync failed: ${error.message}`, 'error');
+                showToast(`MetaMask sync failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Connect MetaMask wallet via browser extension (SIWE flow)
+        async function connectMetaMaskWallet() {
+            // Check if MetaMask is installed
+            if (typeof window.ethereum === 'undefined') {
+                showToast('MetaMask extension not found. Please install MetaMask.', 'error');
+                logToConsole('MetaMask extension not detected in browser', 'error');
+                return false;
+            }
+
+            try {
+                // 1. Request account access from MetaMask
+                logToConsole('Requesting MetaMask account access...');
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                const walletAddress = accounts[0];
+                logToConsole(`MetaMask account: ${walletAddress}`, 'success');
+
+                // 2. Get nonce from backend
+                logToConsole('Getting signing nonce from server...');
+                const nonceRes = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/nonce`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ wallet_address: walletAddress })
+                });
+
+                if (!nonceRes.ok) {
+                    const err = await nonceRes.json();
+                    throw new Error(err.detail || 'Failed to get nonce');
+                }
+
+                const { nonce, message } = await nonceRes.json();
+                logToConsole(`Got nonce, requesting signature...`);
+
+                // 3. Sign the message with MetaMask
+                const signature = await window.ethereum.request({
+                    method: 'personal_sign',
+                    params: [message, walletAddress]
+                });
+                logToConsole('Message signed successfully', 'success');
+
+                // 4. Verify signature on backend (connects the wallet)
+                logToConsole('Verifying signature on server...');
+                const verifyRes = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        wallet_address: walletAddress,
+                        signature: signature,
+                        message: message
+                    })
+                });
+
+                if (!verifyRes.ok) {
+                    const err = await verifyRes.json();
+                    throw new Error(err.detail || 'Signature verification failed');
+                }
+
+                const walletData = await verifyRes.json();
+                logToConsole(`Wallet connected: ${walletData.wallet_address}`, 'success');
+                showToast('MetaMask wallet connected!', 'success');
+                return true;
+
+            } catch (error) {
+                if (error.code === 4001) {
+                    // User rejected the request
+                    logToConsole('User rejected MetaMask connection', 'error');
+                    showToast('MetaMask connection cancelled by user', 'error');
+                } else {
+                    logToConsole(`MetaMask connection failed: ${error.message}`, 'error');
+                    showToast(`MetaMask connection failed: ${error.message}`, 'error');
+                }
+                return false;
+            }
+        }
+
+        // Disconnect MetaMask
+        async function disconnectMetaMask() {
+            document.querySelectorAll('.btn-dropdown.open').forEach(d => d.classList.remove('open'));
+            if (!confirm('Are you sure you want to disconnect MetaMask? This will remove the wallet and all MetaMask holdings from your portfolio.')) return;
+
+            showToast('Disconnecting MetaMask...', 'success');
+            logToConsole('Disconnecting MetaMask...');
+
+            try {
+                // Get connected wallets
+                const walletsRes = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/wallets`);
+                if (walletsRes.ok) {
+                    const data = await walletsRes.json();
+                    const wallets = data.wallets || [];
+                    // Disconnect all active wallets
+                    for (const wallet of wallets) {
+                        if (wallet.status === 'active') {
+                            await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/wallets/${wallet.id}`, { method: 'DELETE' });
+                        }
+                    }
+                }
+
+                // Clear MetaMask holdings from portfolio
+                await authFetch(`${PORTFOLIO_SERVICE_URL}/v1/portfolio/provider/metamask`, { method: 'DELETE' });
+
+                logToConsole('MetaMask disconnected and holdings removed', 'success');
+                showToast('MetaMask disconnected successfully', 'success');
+                await loadAllData();
+            } catch (error) {
+                logToConsole(`Disconnect failed: ${error.message}`, 'error');
+                showToast('Failed to disconnect MetaMask', 'error');
+            }
+        }
+
+        // Fetch directly from exchange APIs (without syncing to portfolio service)
+        async function fetchDirectFromApis() {
+            if (isPreviewMode) {
+                logToConsole('Preview mode is already showing local sample API payloads.', 'info');
+                currentJsonTab = 'all';
+                updateJsonDisplay();
+                showToast('Preview API data is already loaded.', 'success');
+                return;
+            }
+            showToast('Fetching from exchange APIs...', 'success');
+            logToConsole('Fetching data directly from exchange APIs...');
+
+            // Fetch from all APIs in parallel
+            await Promise.all([
+                fetchGeminiDirect(),
+                fetchCoinbaseDirect(),
+                fetchMetaMaskDirect()
+            ]);
+
+            updateJsonDisplay();
+            showToast('Data fetched from APIs!', 'success');
+        }
+
+        // Fetch directly from Gemini API
+        async function fetchGeminiDirect() {
+            logToConsole('Fetching from Gemini API...');
+
+            const geminiData = {
+                balances: null,
+                trades: null,
+                transfers: null,
+                orders: null,
+                volume: null,
+                fetchedAt: new Date().toISOString()
+            };
+
+            try {
+                // Fetch balances
+                const balancesRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/balances`);
+                if (balancesRes.ok) {
+                    geminiData.balances = await balancesRes.json();
+                    logToConsole(`Gemini: Got ${geminiData.balances.balances?.length || 0} balances`, 'success');
+                }
+
+                // Fetch trades
+                const tradesRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/trades?limit=50`);
+                if (tradesRes.ok) {
+                    geminiData.trades = await tradesRes.json();
+                    logToConsole(`Gemini: Got ${geminiData.trades.trades?.length || 0} trades`, 'success');
+                }
+
+                // Fetch transfers
+                const transfersRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/transfers?limit=50`);
+                if (transfersRes.ok) {
+                    geminiData.transfers = await transfersRes.json();
+                    logToConsole(`Gemini: Got ${geminiData.transfers.transfers?.length || 0} transfers`, 'success');
+                }
+
+                // Fetch orders
+                const ordersRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/orders`);
+                if (ordersRes.ok) {
+                    geminiData.orders = await ordersRes.json();
+                    logToConsole(`Gemini: Got ${geminiData.orders.orders?.length || 0} orders`, 'success');
+                }
+
+                // Fetch volume
+                const volumeRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/volume`);
+                if (volumeRes.ok) {
+                    geminiData.volume = await volumeRes.json();
+                }
+
+                directApiData.gemini = geminiData;
+                console.log('=== GEMINI DIRECT API DATA ===');
+                console.log(JSON.stringify(geminiData, null, 2));
+
+            } catch (error) {
+                logToConsole(`Gemini fetch error: ${error.message}`, 'error');
+                directApiData.gemini = { error: error.message, fetchedAt: new Date().toISOString() };
+            }
+        }
+
+        // Fetch directly from Coinbase API
+        async function fetchCoinbaseDirect() {
+            logToConsole('Fetching from Coinbase API...');
+
+            const coinbaseData = {
+                accounts: null,
+                transactions: null,
+                trades: null,
+                orders: null,
+                fetchedAt: new Date().toISOString()
+            };
+
+            try {
+                // Fetch accounts/balances
+                const accountsRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/accounts`);
+                if (accountsRes.ok) {
+                    coinbaseData.accounts = await accountsRes.json();
+                    logToConsole(`Coinbase: Got ${coinbaseData.accounts.accounts?.length || 0} accounts`, 'success');
+                }
+
+                // Fetch transactions
+                const transactionsRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/transactions?limit=50`);
+                if (transactionsRes.ok) {
+                    coinbaseData.transactions = await transactionsRes.json();
+                    logToConsole(`Coinbase: Got ${coinbaseData.transactions.transactions?.length || 0} transactions`, 'success');
+                }
+
+                // Fetch trades
+                const tradesRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/trades?limit=50`);
+                if (tradesRes.ok) {
+                    coinbaseData.trades = await tradesRes.json();
+                    logToConsole(`Coinbase: Got ${coinbaseData.trades.trades?.length || 0} trades`, 'success');
+                }
+
+                // Fetch orders
+                const ordersRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/orders`);
+                if (ordersRes.ok) {
+                    coinbaseData.orders = await ordersRes.json();
+                    logToConsole(`Coinbase: Got ${coinbaseData.orders.orders?.length || 0} orders`, 'success');
+                }
+
+                directApiData.coinbase = coinbaseData;
+                console.log('=== COINBASE DIRECT API DATA ===');
+                console.log(JSON.stringify(coinbaseData, null, 2));
+
+            } catch (error) {
+                logToConsole(`Coinbase fetch error: ${error.message}`, 'error');
+                directApiData.coinbase = { error: error.message, fetchedAt: new Date().toISOString() };
+            }
+        }
+
+        // Fetch directly from MetaMask service (on-chain data)
+        async function fetchMetaMaskDirect() {
+            logToConsole('Fetching from MetaMask service (on-chain)...');
+
+            const metamaskData = {
+                wallets: null,
+                balances: null,
+                transactions: null,
+                chains: null,
+                fetchedAt: new Date().toISOString()
+            };
+
+            try {
+                // Fetch connected wallets
+                const walletsRes = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/wallets`);
+                if (walletsRes.ok) {
+                    metamaskData.wallets = await walletsRes.json();
+                    logToConsole(`MetaMask: Got ${metamaskData.wallets.wallets?.length || 0} wallets`, 'success');
+                }
+
+                // Fetch balances
+                const balancesRes = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/balances`);
+                if (balancesRes.ok) {
+                    metamaskData.balances = await balancesRes.json();
+                    logToConsole(`MetaMask: Got ${metamaskData.balances.balances?.length || 0} balances`, 'success');
+                }
+
+                // Fetch transactions
+                const transactionsRes = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/transactions?limit=50`);
+                if (transactionsRes.ok) {
+                    metamaskData.transactions = await transactionsRes.json();
+                    logToConsole(`MetaMask: Got ${metamaskData.transactions.transactions?.length || 0} transactions`, 'success');
+                }
+
+                // Fetch supported chains
+                const chainsRes = await authFetch(`${METAMASK_SERVICE_URL}/v1/metamask/chains`);
+                if (chainsRes.ok) {
+                    metamaskData.chains = await chainsRes.json();
+                }
+
+                directApiData.metamask = metamaskData;
+                console.log('=== METAMASK DIRECT API DATA ===');
+                console.log(JSON.stringify(metamaskData, null, 2));
+
+            } catch (error) {
+                logToConsole(`MetaMask fetch error: ${error.message}`, 'error');
+                directApiData.metamask = { error: error.message, fetchedAt: new Date().toISOString() };
+            }
+        }
+
+        // JSON Display Functions
+        function openJsonSection(tab) {
+            showJsonTab(tab);
+            document.getElementById('json-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showJsonTab(tab, triggerEl = null) {
+            currentJsonTab = tab;
+
+            // Update tab buttons
+            document.querySelectorAll('.json-tab').forEach(btn => btn.classList.remove('active'));
+            const activeTab = triggerEl || document.querySelector(`.json-tab[data-json-tab="${tab}"]`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            updateJsonDisplay();
+        }
+
+        function updateJsonDisplay() {
+            const jsonEl = document.getElementById('json-content');
+            let data;
+            let title;
+
+            switch (currentJsonTab) {
+                case 'summary':
+                    data = portfolioData.summary;
+                    title = 'Portfolio Summary';
+                    break;
+                case 'holdings':
+                    data = portfolioData.holdings;
+                    title = 'Holdings';
+                    break;
+                case 'transactions':
+                    data = portfolioData.transactions;
+                    title = 'Transactions';
+                    break;
+                case 'oauth':
+                    data = oauthData;
+                    title = '[SOURCE: OAUTH] Gemini OAuth Data (Integration Service :8002)';
+                    break;
+                case 'gemini':
+                    data = directApiData.gemini;
+                    title = '[SOURCE: API_KEY] Gemini API Data (Gemini API Service :8004)';
+                    break;
+                case 'coinbase':
+                    data = directApiData.coinbase;
+                    title = '[SOURCE: API_KEY] Coinbase API Data (Coinbase API Service :8005)';
+                    break;
+                case 'metamask':
+                    data = directApiData.metamask;
+                    title = '[SOURCE: ON-CHAIN] MetaMask Data (MetaMask Service :8006)';
+                    break;
+                case 'all':
+                    data = {
+                        portfolio: portfolioData,
+                        oauth: oauthData,
+                        directApi: directApiData
+                    };
+                    title = 'All Data (Portfolio + OAuth + Direct API)';
+                    break;
+            }
+
+            if (!data) {
+                jsonEl.textContent = `// No ${title.toLowerCase()} data loaded yet\n// Click "Fetch from APIs" to load data directly from exchanges`;
+                return;
+            }
+
+            const formatted = JSON.stringify(data, null, 2);
+
+            // Syntax highlight
+            const highlighted = formatted
+                .replace(/"([^"]+)":/g, '<span class="json-key">"$1"</span>:')
+                .replace(/: "([^"]+)"/g, ': <span class="json-string">"$1"</span>')
+                .replace(/: (\d+\.?\d*)/g, ': <span class="json-number">$1</span>')
+                .replace(/: (true|false)/g, ': <span class="json-boolean">$1</span>')
+                .replace(/: null/g, ': <span class="json-null">null</span>');
+
+            jsonEl.innerHTML = `<span class="json-string">// ${title}</span>\n${highlighted}`;
+        }
+
+        function copyJson() {
+            let data;
+            switch (currentJsonTab) {
+                case 'summary': data = portfolioData.summary; break;
+                case 'holdings': data = portfolioData.holdings; break;
+                case 'transactions': data = portfolioData.transactions; break;
+                case 'oauth': data = oauthData; break;
+                case 'gemini': data = directApiData.gemini; break;
+                case 'coinbase': data = directApiData.coinbase; break;
+                case 'metamask': data = directApiData.metamask; break;
+                case 'all': data = { portfolio: portfolioData, oauth: oauthData, directApi: directApiData }; break;
+            }
+
+            if (data) {
+                navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+                showToast('JSON copied to clipboard!', 'success');
+                logToConsole('JSON copied to clipboard', 'success');
+            }
+        }
+
+        // Utility Functions
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+            }).format(value);
+        }
+
+        function formatNumber(value) {
+            const num = parseFloat(value);
+            if (isNaN(num)) return value;
+            if (num >= 1) {
+                return num.toLocaleString('en-US', { maximumFractionDigits: 6 });
+            } else {
+                return num.toLocaleString('en-US', { maximumFractionDigits: 10 });
+            }
+        }
+
+        function getAssetColor(symbol) {
+            const colors = {
+                'BTC': '#F7931A',
+                'ETH': '#627EEA',
+                'USDT': '#26A17B',
+                'USDC': '#2775CA',
+                'USD': '#85bb65',
+                'SOL': '#9945FF',
+                'ADA': '#0033AD',
+                'DOGE': '#C3A634',
+                'XRP': '#23292F',
+                'DOT': '#E6007A',
+                'MATIC': '#8247E5',
+                'LINK': '#375BD2',
+                'UNI': '#FF007A',
+                'AVAX': '#E84142',
+                'LTC': '#BFBBBB'
+            };
+            return colors[symbol?.toUpperCase()] || 'var(--primary)';
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // =============================================
+        // Exchange Data Functions
+        // =============================================
+
+        let exchangeData = {
+            trades: { gemini: [], coinbase: [] },
+            transfers: { gemini: [], coinbase: [] },
+            orders: { gemini: [], coinbase: [] },
+            volume: { gemini: null, coinbase: null }
+        };
+        let currentExchangeTab = 'trades';
+
+        async function loadExchangeData() {
+            if (isPreviewMode) {
+                renderExchangeData();
+                return;
+            }
+            const container = document.getElementById('exchange-data-container');
+            container.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading exchange data...</p>
+                </div>
+            `;
+
+            logToConsole('Loading exchange data from APIs...');
+
+            try {
+                // Fetch data from both exchanges in parallel
+                await Promise.all([
+                    loadGeminiExchangeData(),
+                    loadCoinbaseExchangeData()
+                ]);
+
+                logToConsole('Exchange data loaded successfully', 'success');
+                renderExchangeData();
+            } catch (error) {
+                logToConsole(`Error loading exchange data: ${error.message}`, 'error');
+                container.innerHTML = `
+                    <div class="exchange-empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <p>Error loading exchange data. Please try again.</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function loadGeminiExchangeData() {
+            let apiKeyWorked = false;
+
+            try {
+                // Try API Key service first (port 8004)
+                const tradesRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/trades?limit=20`);
+                if (tradesRes.ok) {
+                    const data = await tradesRes.json();
+                    exchangeData.trades.gemini = data.trades || [];
+                    logToConsole(`[SOURCE: API_KEY] Gemini: ${exchangeData.trades.gemini.length} trades`, 'success');
+                    apiKeyWorked = true;
+                }
+
+                const transfersRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/transfers?limit=20`);
+                if (transfersRes.ok) {
+                    const data = await transfersRes.json();
+                    exchangeData.transfers.gemini = data.transfers || [];
+                    logToConsole(`[SOURCE: API_KEY] Gemini: ${exchangeData.transfers.gemini.length} transfers`, 'success');
+                }
+
+                const ordersRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/orders`);
+                if (ordersRes.ok) {
+                    const data = await ordersRes.json();
+                    exchangeData.orders.gemini = data.orders || [];
+                    logToConsole(`[SOURCE: API_KEY] Gemini: ${exchangeData.orders.gemini.length} orders`, 'success');
+                }
+
+                const volumeRes = await authFetch(`${GEMINI_API_SERVICE_URL}/v1/gemini/volume`);
+                if (volumeRes.ok) {
+                    exchangeData.volume.gemini = await volumeRes.json();
+                    logToConsole('[SOURCE: API_KEY] Gemini: Volume data loaded', 'success');
+                }
+            } catch (error) {
+                logToConsole(`Gemini API Key service unavailable: ${error.message}`, 'warn');
+            }
+
+            // Fallback: Use OAuth data if API Key service didn't work
+            if (!apiKeyWorked && oauthData) {
+                logToConsole('[SOURCE: OAUTH] Using OAuth data for exchange data...', 'info');
+                exchangeData.trades.gemini = (oauthData.trades || []).map(t => ({ ...t, source: 'oauth' }));
+                exchangeData.transfers.gemini = (oauthData.transfers || []).map(t => ({ ...t, source: 'oauth' }));
+                exchangeData.orders.gemini = (oauthData.orders || []).map(o => ({ ...o, source: 'oauth' }));
+                logToConsole(`[SOURCE: OAUTH] Gemini: ${exchangeData.trades.gemini.length} trades, ${exchangeData.transfers.gemini.length} transfers, ${exchangeData.orders.gemini.length} orders`, 'success');
+            }
+        }
+
+        async function loadCoinbaseExchangeData() {
+            try {
+                // Trades/Fills
+                const tradesRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/trades?limit=20`);
+                if (tradesRes.ok) {
+                    const data = await tradesRes.json();
+                    exchangeData.trades.coinbase = data.trades || [];
+                    logToConsole(`Coinbase: ${exchangeData.trades.coinbase.length} trades`, 'success');
+                }
+
+                // Transactions (as transfers)
+                const transactionsRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/transactions?limit=20`);
+                if (transactionsRes.ok) {
+                    const data = await transactionsRes.json();
+                    exchangeData.transfers.coinbase = data.transactions || [];
+                    logToConsole(`Coinbase: ${exchangeData.transfers.coinbase.length} transfers`, 'success');
+                }
+
+                // Orders
+                const ordersRes = await authFetch(`${COINBASE_API_SERVICE_URL}/v1/coinbase/orders`);
+                if (ordersRes.ok) {
+                    const data = await ordersRes.json();
+                    exchangeData.orders.coinbase = data.orders || [];
+                    logToConsole(`Coinbase: ${exchangeData.orders.coinbase.length} orders`, 'success');
+                }
+            } catch (error) {
+                logToConsole(`Coinbase exchange data error: ${error.message}`, 'error');
+            }
+        }
+
+        function showExchangeTab(tab, triggerEl = null) {
+            currentExchangeTab = tab;
+
+            // Update tab buttons
+            document.querySelectorAll('.exchange-tab').forEach(btn => btn.classList.remove('active'));
+            const activeTab = triggerEl || document.querySelector(`.exchange-tab[data-exchange-tab="${tab}"]`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            renderExchangeData();
+        }
+
+        function renderExchangeData() {
+            const container = document.getElementById('exchange-data-container');
+
+            switch (currentExchangeTab) {
+                case 'trades':
+                    renderTrades(container);
+                    break;
+                case 'transfers':
+                    renderTransfers(container);
+                    break;
+                case 'orders':
+                    renderOrders(container);
+                    break;
+                case 'volume':
+                    renderVolume(container);
+                    break;
+            }
+        }
+
+        function renderTrades(container) {
+            const allTrades = [
+                ...exchangeData.trades.gemini.map(t => ({ ...t, provider: 'gemini' })),
+                ...exchangeData.trades.coinbase.map(t => ({ ...t, provider: 'coinbase' }))
+            ].sort((a, b) => new Date(b.timestamp || b.created_at || 0) - new Date(a.timestamp || a.created_at || 0));
+
+            if (allTrades.length === 0) {
+                container.innerHTML = `
+                    <div class="exchange-empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="20" x2="12" y2="10"/>
+                            <line x1="18" y1="20" x2="18" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="16"/>
+                        </svg>
+                        <h3>No Trades Found</h3>
+                        <p>Trade history will appear here after syncing with your exchange accounts.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="data-cards-grid">
+                    ${allTrades.slice(0, 12).map(t => {
+                        const side = (t.type || t.side || '').toLowerCase();
+                        const symbol = t.symbol || t.product_id || 'Unknown';
+                        const amount = t.amount || t.size || t.quantity || '0';
+                        const price = t.price || '0';
+                        const fee = t.fee_amount || t.fee || '0';
+                        const time = t.timestamp || t.created_at || t.timestampms;
+                        const timeStr = time ? new Date(typeof time === 'number' ? time : time).toLocaleString() : '-';
+
+                        return `
+                            <div class="data-card">
+                                <div class="data-card-header">
+                                    <span class="data-card-title">${symbol}</span>
+                                    <span class="data-card-badge ${side}">${side || 'trade'}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Amount</span>
+                                    <span class="data-card-value">${formatNumber(amount)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Price</span>
+                                    <span class="data-card-value">${formatCurrency(parseFloat(price) || 0)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Fee</span>
+                                    <span class="data-card-value">${formatCurrency(parseFloat(fee) || 0)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Provider</span>
+                                    <span class="data-card-value" style="text-transform: capitalize;">${t.provider}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Time</span>
+                                    <span class="data-card-value" style="font-size: 0.75rem;">${timeStr}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderTransfers(container) {
+            const allTransfers = [
+                ...exchangeData.transfers.gemini.map(t => ({ ...t, provider: 'gemini' })),
+                ...exchangeData.transfers.coinbase.map(t => ({ ...t, provider: 'coinbase' }))
+            ].sort((a, b) => new Date(b.timestamp || b.created_at || 0) - new Date(a.timestamp || a.created_at || 0));
+
+            if (allTransfers.length === 0) {
+                container.innerHTML = `
+                    <div class="exchange-empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                        <h3>No Transfers Found</h3>
+                        <p>Deposits and withdrawals will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="data-cards-grid">
+                    ${allTransfers.slice(0, 12).map(t => {
+                        const type = (t.type || '').toLowerCase();
+                        const badgeClass = type.includes('deposit') || type.includes('credit') ? 'deposit' : 'withdrawal';
+                        const currency = t.currency || t.symbol || 'Unknown';
+                        const amount = t.amount || t.quantity || '0';
+                        const status = t.status || 'complete';
+                        const time = t.timestamp || t.timestampms || t.created_at;
+                        const timeStr = time ? new Date(typeof time === 'number' ? time : time).toLocaleString() : '-';
+                        const txHash = t.txHash || t.network?.hash || t.transaction_hash || '';
+
+                        return `
+                            <div class="data-card">
+                                <div class="data-card-header">
+                                    <span class="data-card-title">${currency}</span>
+                                    <span class="data-card-badge ${badgeClass}">${type || 'transfer'}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Amount</span>
+                                    <span class="data-card-value ${badgeClass === 'deposit' ? 'positive' : 'negative'}">${badgeClass === 'deposit' ? '+' : '-'}${formatNumber(Math.abs(parseFloat(amount)))}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Status</span>
+                                    <span class="data-card-badge ${status.toLowerCase()}">${status}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Provider</span>
+                                    <span class="data-card-value" style="text-transform: capitalize;">${t.provider}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Time</span>
+                                    <span class="data-card-value" style="font-size: 0.75rem;">${timeStr}</span>
+                                </div>
+                                ${txHash ? `
+                                <div class="data-card-row">
+                                    <span class="data-card-label">TX Hash</span>
+                                    <span class="data-card-value" style="font-size: 0.65rem; word-break: break-all;">${txHash.substring(0, 20)}...</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderOrders(container) {
+            const allOrders = [
+                ...exchangeData.orders.gemini.map(o => ({ ...o, provider: 'gemini' })),
+                ...exchangeData.orders.coinbase.map(o => ({ ...o, provider: 'coinbase' }))
+            ];
+
+            if (allOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="exchange-empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="9" y1="21" x2="9" y2="9"/>
+                        </svg>
+                        <h3>No Active Orders</h3>
+                        <p>Your open orders will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="data-cards-grid">
+                    ${allOrders.map(o => {
+                        const side = (o.side || '').toLowerCase();
+                        const symbol = o.symbol || o.product_id || 'Unknown';
+                        const orderType = o.type || o.order_type || 'limit';
+                        const price = o.price || '0';
+                        const amount = o.original_amount || o.size || o.remaining_amount || '0';
+                        const filled = o.executed_amount || o.filled_size || '0';
+                        const status = o.is_live ? 'live' : (o.status || 'open');
+
+                        return `
+                            <div class="data-card">
+                                <div class="data-card-header">
+                                    <span class="data-card-title">${symbol}</span>
+                                    <span class="data-card-badge ${side}">${side}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Type</span>
+                                    <span class="data-card-value" style="text-transform: capitalize;">${orderType}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Price</span>
+                                    <span class="data-card-value">${formatCurrency(parseFloat(price) || 0)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Amount</span>
+                                    <span class="data-card-value">${formatNumber(amount)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Filled</span>
+                                    <span class="data-card-value">${formatNumber(filled)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Status</span>
+                                    <span class="data-card-badge complete">${status}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Provider</span>
+                                    <span class="data-card-value" style="text-transform: capitalize;">${o.provider}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderVolume(container) {
+            const geminiVolume = exchangeData.volume.gemini?.volume;
+            const hasVolume = geminiVolume && geminiVolume.length > 0;
+
+            if (!hasVolume) {
+                container.innerHTML = `
+                    <div class="exchange-empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        <h3>No Volume Data</h3>
+                        <p>30-day trading volume statistics will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Calculate totals from Gemini volume data
+            let totalVolume = 0;
+            let totalFees = 0;
+            const pairs = [];
+
+            geminiVolume.forEach(v => {
+                const vol = parseFloat(v.notional_volume || 0);
+                const fee = parseFloat(v.total_volume_fee || 0);
+                totalVolume += vol;
+                totalFees += fee;
+                if (vol > 0) {
+                    pairs.push({
+                        symbol: v.symbol,
+                        volume: vol,
+                        fee: fee,
+                        makerFee: v.maker_fee_bps,
+                        takerFee: v.taker_fee_bps
+                    });
+                }
+            });
+
+            container.innerHTML = `
+                <div class="volume-stats">
+                    <div class="volume-stat-card">
+                        <div class="volume-stat-label">30-Day Volume</div>
+                        <div class="volume-stat-value">${formatCurrency(totalVolume)}</div>
+                        <div class="volume-stat-sub">Total trading volume</div>
+                    </div>
+                    <div class="volume-stat-card">
+                        <div class="volume-stat-label">Total Fees</div>
+                        <div class="volume-stat-value">${formatCurrency(totalFees)}</div>
+                        <div class="volume-stat-sub">Fees paid</div>
+                    </div>
+                    <div class="volume-stat-card">
+                        <div class="volume-stat-label">Trading Pairs</div>
+                        <div class="volume-stat-value">${pairs.length}</div>
+                        <div class="volume-stat-sub">Active pairs</div>
+                    </div>
+                </div>
+                ${pairs.length > 0 ? `
+                    <h4 style="margin: 1.5rem 0 1rem; color: var(--text-secondary);">Volume by Pair</h4>
+                    <div class="data-cards-grid">
+                        ${pairs.map(p => `
+                            <div class="data-card">
+                                <div class="data-card-header">
+                                    <span class="data-card-title">${p.symbol.toUpperCase()}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Volume</span>
+                                    <span class="data-card-value">${formatCurrency(p.volume)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Fees</span>
+                                    <span class="data-card-value">${formatCurrency(p.fee)}</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Maker Fee</span>
+                                    <span class="data-card-value">${p.makerFee} bps</span>
+                                </div>
+                                <div class="data-card-row">
+                                    <span class="data-card-label">Taker Fee</span>
+                                    <span class="data-card-value">${p.takerFee} bps</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        // Exchange data is now loaded as part of loadAllData() - no separate trigger needed
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

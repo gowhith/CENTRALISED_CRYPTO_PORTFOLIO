@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoCredit - Crypto Portfolio Tracker</title>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(rs => {
+          if (rs.length) { rs.forEach(r => r.unregister()); if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); location.reload(true); }
+        });
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .landing-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, var(--background) 0%, #1a2744 50%, var(--background) 100%);
+        }
+
+        .landing-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+        }
+
+        .landing-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .landing-brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .landing-brand span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+        }
+
+        .landing-nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .landing-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .landing-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .landing-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .landing-content h1 span {
+            color: var(--primary);
+        }
+
+        .landing-content p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .landing-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .landing-cta .btn {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        /* Flow Steps */
+        .flow-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--surface);
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--surface-light);
+        }
+
+        .flow-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .flow-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .flow-info p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .flow-arrow {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--surface-light);
+            text-align: left;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .page-links {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 3rem;
+            border: 1px solid var(--surface-light);
+        }
+
+        .page-links h3 {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .page-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .page-link-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: 0.75rem;
+            border: 1px solid var(--surface-light);
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .page-link-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .page-link-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-link-icon.auth {
+            background: var(--secondary);
+        }
+
+        .page-link-icon.integrations {
+            background: var(--gemini-blue);
+        }
+
+        .page-link-icon.portfolio {
+            background: var(--primary);
+        }
+
+        .page-link-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-link-info p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .service-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--background);
+            border-radius: 0.75rem;
+            text-align: left;
+        }
+
+        .service-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .landing-content h1 {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .page-links-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .landing-cta {
+                flex-direction: column;
+            }
+
+            .landing-nav {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="theme-page theme-landing">
+    <div class="landing-page">
+        <!-- Navigation -->
+        <nav class="landing-nav">
+            <div class="landing-brand">
+                <div class="landing-brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span>CRYPTOCREDIT</span>
+            </div>
+            <div class="landing-nav-links">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="login.html" class="btn btn-primary">Get Started</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="landing-main">
+            <div class="landing-content">
+                <div class="landing-hero-grid">
+                    <div class="landing-copy">
+                        <div class="landing-kicker">Crypto Command Center</div>
+                        <h1>Track Every <span>Coin, Wallet, and Move</span> in One Clear View</h1>
+                        <p>
+                            Connect your exchanges and wallets for a unified portfolio view with real-time balances,
+                            transaction history, and cleaner decision-making across every account.
+                        </p>
+
+                        <div class="landing-cta">
+                            <a href="login.html" class="btn btn-primary btn-lg">Get Started Free →</a>
+                            <a href="portfolio.html?preview=1" class="btn btn-outline btn-lg">Preview Portfolio</a>
+                        </div>
+
+                        <div class="landing-stats">
+                            <div class="landing-stat">
+                                <strong>4</strong>
+                                <span>Wallet connection paths</span>
+                            </div>
+                            <div class="landing-stat">
+                                <strong>AES-GCM</strong>
+                                <span>Encrypted credential handling</span>
+                            </div>
+                            <div class="landing-stat">
+                                <strong>24/7</strong>
+                                <span>Portfolio visibility from one dashboard</span>
+                            </div>
+                        </div>
+
+                        <div class="landing-trust-row">
+                            <span class="trust-pill">OAuth</span>
+                            <span class="trust-pill">API Keys</span>
+                            <span class="trust-pill">MetaMask</span>
+                            <span class="trust-pill">Raw JSON Transparency</span>
+                        </div>
+
+                        <div class="landing-signal-tape">
+                            <div class="signal-tape-card">
+                                <span>Preview Paths</span>
+                                <strong>Landing, login, integrations, and portfolio all have polished demo states.</strong>
+                            </div>
+                            <div class="signal-tape-card">
+                                <span>Persistent Assistant</span>
+                                <strong>The CC AI chat entry stays visible on the product screens for quick market and portfolio questions.</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="landing-visual">
+                        <div class="landing-visual-card market-preview">
+                            <div class="market-preview-head">
+                                <div>
+                                    <span class="market-preview-label">Portfolio Pulse</span>
+                                    <h3>Live crypto control deck</h3>
+                                </div>
+                                <span class="market-preview-badge">+12.8%</span>
+                            </div>
+                            <div class="market-preview-stack">
+                                <div class="market-row">
+                                    <div class="market-symbol">
+                                        <span>BTC</span>
+                                        <small>Bitcoin</small>
+                                    </div>
+                                    <div class="market-price">
+                                        <strong>$68,420</strong>
+                                        <small>1.24 BTC</small>
+                                    </div>
+                                    <div class="market-trend positive">+4.6%</div>
+                                </div>
+                                <div class="market-row">
+                                    <div class="market-symbol">
+                                        <span>ETH</span>
+                                        <small>Ethereum</small>
+                                    </div>
+                                    <div class="market-price">
+                                        <strong>$3,680</strong>
+                                        <small>12.80 ETH</small>
+                                    </div>
+                                    <div class="market-trend positive">+6.2%</div>
+                                </div>
+                                <div class="market-row">
+                                    <div class="market-symbol">
+                                        <span>SOL</span>
+                                        <small>Solana</small>
+                                    </div>
+                                    <div class="market-price">
+                                        <strong>$168</strong>
+                                        <small>95.00 SOL</small>
+                                    </div>
+                                    <div class="market-trend negative">-1.1%</div>
+                                </div>
+                            </div>
+                            <div class="market-preview-foot">
+                                <div class="market-signal">
+                                    <span>Total Value</span>
+                                    <strong>$126,420.18</strong>
+                                </div>
+                                <div class="market-signal">
+                                    <span>Active Providers</span>
+                                    <strong>Gemini · Coinbase · MetaMask</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="visual-glance-grid">
+                            <div class="visual-glance-card">
+                                <span>Tracker Quality</span>
+                                <strong>Perfect visibility</strong>
+                                <p>Unified positions, transactions, and exchange data in one flow.</p>
+                            </div>
+                            <div class="visual-glance-card">
+                                <span>Best use case</span>
+                                <strong>Fast portfolio reviews</strong>
+                                <p>Scan value, sync wallets, inspect data, and move on confidently.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="landing-detail-grid">
+                    <div class="landing-flow-panel">
+                        <div class="landing-panel-head">
+                            <span class="glance-label">Workflow</span>
+                            <h3>Three clear steps from zero to portfolio clarity</h3>
+                            <p>Designed to keep the setup simple while making the portfolio tracker feel complete and easy to trust.</p>
+                        </div>
+
+                        <div class="flow-steps">
+                            <div class="flow-step">
+                                <div class="flow-number">1</div>
+                                <div class="flow-info">
+                                    <h4>Sign Up / Login</h4>
+                                    <p>Create your account in seconds</p>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-number">2</div>
+                                <div class="flow-info">
+                                    <h4>Connect Wallet</h4>
+                                    <p>Link Gemini, Coinbase, or MetaMask</p>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-number">3</div>
+                                <div class="flow-info">
+                                    <h4>View Portfolio</h4>
+                                    <p>See holdings, transactions, and provider data</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="landing-side-panel">
+                        <div class="page-links">
+                            <h3>Move Through The Product Faster</h3>
+                            <div class="page-links-grid">
+                                <a href="login.html" class="page-link-card">
+                                    <div class="page-link-icon auth">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                            <path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/>
+                                            <rect x="3" y="11" width="18" height="10" rx="2"/>
+                                            <circle cx="12" cy="16" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="page-link-info">
+                                        <h4>Secure Login</h4>
+                                        <p>Start with account access and protected credentials.</p>
+                                    </div>
+                                </a>
+                                <a href="integrations.html?preview=1" class="page-link-card">
+                                    <div class="page-link-icon integrations">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                            <path d="M8 12h8"/>
+                                            <path d="M12 8v8"/>
+                                            <circle cx="12" cy="12" r="9"/>
+                                        </svg>
+                                    </div>
+                                    <div class="page-link-info">
+                                        <h4>Connect Wallets</h4>
+                                        <p>Link Gemini, Coinbase, and MetaMask from one screen.</p>
+                                    </div>
+                                </a>
+                                <a href="portfolio.html?preview=1" class="page-link-card">
+                                    <div class="page-link-icon portfolio">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                            <line x1="4" y1="19" x2="20" y2="19"/>
+                                            <line x1="7" y1="16" x2="7" y2="10"/>
+                                            <line x1="12" y1="16" x2="12" y2="6"/>
+                                            <line x1="17" y1="16" x2="17" y2="12"/>
+                                        </svg>
+                                    </div>
+                                    <div class="page-link-info">
+                                        <h4>Review Portfolio</h4>
+                                        <p>See aggregated holdings, trades, and raw JSON output.</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="service-info">
+                            <h4>Built for visibility first</h4>
+                            <p>The refreshed experience uses stronger contrast, clearer hierarchy, and mobile-friendly layouts so your wallet data stays readable even on dense screens.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="landing-feature-band">
+                    <div class="landing-panel-head">
+                        <span class="glance-label">Why it looks better</span>
+                        <h3>A complete template focused on clarity, not clutter</h3>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <h3>Secure Connection</h3>
+                            <p>Your API keys are encrypted with AES-GCM. We use read-only permissions and never have access to your funds.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                            </div>
+                            <h3>Multiple Exchanges</h3>
+                            <p>Connect Gemini today with Coinbase, Binance, and more exchanges coming soon.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <line x1="12" y1="20" x2="12" y2="10"/>
+                                    <line x1="18" y1="20" x2="18" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="16"/>
+                                </svg>
+                            </div>
+                            <h3>Real-time Data</h3>
+                            <p>View your holdings, transactions, and portfolio value updated in real-time with raw JSON access.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="signal-grid-section">
+                    <div class="landing-panel-head">
+                        <span class="glance-label">Media Grid</span>
+                        <h3>A more professional grid for faster portfolio reading</h3>
+                        <p>The refreshed presentation now mixes hero cards, insight blocks, and product signals in a cleaner editorial grid so the website feels more like a finished platform than a prototype.</p>
+                    </div>
+
+                    <div class="signal-media-grid">
+                        <article class="signal-card signal-card-wide">
+                            <div class="signal-card-head">
+                                <span class="signal-card-label">Control Surface</span>
+                                <span class="signal-card-pill">Live-ready layout</span>
+                            </div>
+                            <h4>Important signals stay large, secondary details stay organized</h4>
+                            <p>Value, providers, sync paths, and audit visibility are separated into cleaner zones so users can understand the product in seconds.</p>
+                            <div class="signal-stat-row">
+                                <div class="signal-stat-chip">
+                                    <strong>3</strong>
+                                    <span>Primary product screens</span>
+                                </div>
+                                <div class="signal-stat-chip">
+                                    <strong>1</strong>
+                                    <span>Unified crypto workspace</span>
+                                </div>
+                                <div class="signal-stat-chip">
+                                    <strong>0</strong>
+                                    <span>Visual clutter by default</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="signal-card">
+                            <span class="signal-card-label">Coverage</span>
+                            <h4>Exchange plus wallet support</h4>
+                            <p>Gemini, Coinbase, and MetaMask flows are presented as one connected product story instead of scattered tools.</p>
+                        </article>
+
+                        <article class="signal-card signal-card-accent">
+                            <span class="signal-card-label">Preview Mode</span>
+                            <h4>Professional demos without backend friction</h4>
+                            <p>Preview routes let the portfolio and integrations screens show complete polished states before live data is connected.</p>
+                        </article>
+
+                        <article class="signal-card">
+                            <span class="signal-card-label">Audit Trail</span>
+                            <h4>Raw JSON stays close to the UI</h4>
+                            <p>The platform keeps transparency available for verification, troubleshooting, and confidence-building without ruining the main layout.</p>
+                        </article>
+
+                        <article class="signal-card signal-card-tall">
+                            <span class="signal-card-label">Presentation Quality</span>
+                            <h4>Built like a product site, not a basic dashboard</h4>
+                            <ul class="signal-inline-list">
+                                <li>Stronger hierarchy for first-time visitors</li>
+                                <li>Responsive card structure that holds on mobile</li>
+                                <li>Cleaner preview and navigation flow between screens</li>
+                                <li>Consistent crypto-themed visuals across the experience</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check if user is already logged in - redirect to integrations
+        document.addEventListener('DOMContentLoaded', () => {
+            const accessToken = localStorage.getItem('accessToken');
+            if (accessToken) {
+                // User is already logged in, redirect to integrations
+                window.location.href = 'integrations.html';
+            }
+        });
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

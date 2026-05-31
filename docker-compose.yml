@@ -1,0 +1,205 @@
+version: "3.8"
+
+# Altrion Backend - Using Neon Cloud PostgreSQL (Isolated Databases)
+# Each service has its own database user for isolation
+
+services:
+  # Auth Service
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    container_name: altrion-auth-service
+    ports:
+      - "8001:8001"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - DATABASE_URL=postgresql+asyncpg://auth_svc:STRONG_PASSWORD_1@ep-little-moon-ae4ese3y-pooler.c-2.us-east-2.aws.neon.tech/auth_db?ssl=require
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - JWT_ACCESS_TTL_MIN=15
+      - JWT_REFRESH_TTL_DAYS=30
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # Integration Service
+  integration-service:
+    build:
+      context: .
+      dockerfile: services/integration-service/Dockerfile
+    container_name: altrion-integration-service
+    ports:
+      - "8002:8002"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - DATABASE_URL=postgresql+asyncpg://integration_svc:STRONG_PASSWORD_2@ep-little-moon-ae4ese3y-pooler.c-2.us-east-2.aws.neon.tech/integration_db?ssl=require
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - GEMINI_CLIENT_ID=${GEMINI_CLIENT_ID}
+      - GEMINI_CLIENT_SECRET=${GEMINI_CLIENT_SECRET}
+      - GEMINI_REDIRECT_URI=${GEMINI_REDIRECT_URI}
+      - GEMINI_SCOPES=${GEMINI_SCOPES}
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - TUNNEL_URL=${TUNNEL_URL}
+      - FRONTEND_URL=${FRONTEND_URL}
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # Portfolio Service
+  portfolio-service:
+    build:
+      context: .
+      dockerfile: services/portfolio-service/Dockerfile
+    container_name: altrion-portfolio-service
+    ports:
+      - "8003:8003"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - DATABASE_URL=postgresql+asyncpg://portfolio_svc:STRONG_PASSWORD_3@ep-little-moon-ae4ese3y-pooler.c-2.us-east-2.aws.neon.tech/portfolio_db?ssl=require
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # Gemini API Service
+  # Using integration_db for testing (shares database with integration-service)
+  gemini-api-service:
+    build:
+      context: .
+      dockerfile: services/gemini-api-service/Dockerfile
+    container_name: altrion-gemini-api-service
+    ports:
+      - "8004:8004"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - DATABASE_URL=postgresql+asyncpg://integration_svc:STRONG_PASSWORD_2@ep-little-moon-ae4ese3y-pooler.c-2.us-east-2.aws.neon.tech/integration_db?ssl=require
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_API_SECRET=${GEMINI_API_SECRET}
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # Coinbase API Service
+  coinbase-api-service:
+    build:
+      context: .
+      dockerfile: services/coinbase-api-service/Dockerfile
+    container_name: altrion-coinbase-api-service
+    ports:
+      - "8005:8005"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - DATABASE_URL=postgresql+asyncpg://integration_svc:STRONG_PASSWORD_2@ep-little-moon-ae4ese3y-pooler.c-2.us-east-2.aws.neon.tech/integration_db?ssl=require
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}
+      - COINBASE_API_KEY=${COINBASE_API_KEY}
+      - COINBASE_API_SECRET=${COINBASE_API_SECRET}
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # MetaMask Service
+  # Using integration_db (shares database with integration/gemini/coinbase services)
+  metamask-service:
+    build:
+      context: .
+      dockerfile: services/metamask-service/Dockerfile
+    container_name: altrion-metamask-service
+    ports:
+      - "8006:8006"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - DATABASE_URL=postgresql+asyncpg://integration_svc:STRONG_PASSWORD_2@ep-little-moon-ae4ese3y-pooler.c-2.us-east-2.aws.neon.tech/integration_db?ssl=require
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}
+      - INFURA_API_KEY=${INFURA_API_KEY}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # Chatbot Service (AI Finance Assistant)
+  # No database needed - stateless service with in-memory session cache
+  chatbot-service:
+    build:
+      context: .
+      dockerfile: services/chatbot-service/Dockerfile
+    container_name: altrion-chatbot-service
+    ports:
+      - "8007:8007"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=HS256
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-llama-3.1-8b-instant}
+      - FMP_API_KEY=${FMP_API_KEY:-}
+      - FMP_BASE_URL=${FMP_BASE_URL:-https://financialmodelingprep.com/api/v3}
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    container_name: altrion-api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=local
+      - DEBUG=false
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - INTEGRATION_SERVICE_URL=http://integration-service:8002
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8003
+      - METAMASK_SERVICE_URL=http://metamask-service:8006
+      - CHATBOT_SERVICE_URL=http://chatbot-service:8007
+      - JWT_SECRET=${JWT_SECRET}
+      - RATE_LIMIT_PER_MIN=60
+      - CORS_ORIGINS=${CORS_ORIGINS}
+    depends_on:
+      - auth-service
+      - integration-service
+      - portfolio-service
+      - metamask-service
+      - chatbot-service
+    networks:
+      - altrion-network
+    restart: unless-stopped
+
+networks:
+  altrion-network:
+    driver: bridge
